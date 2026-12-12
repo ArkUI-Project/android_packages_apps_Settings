@@ -127,8 +127,7 @@ public final class AppTwinsSettings extends SettingsPreferenceFragment {
         ArrayList<AppTwinStore.App> recommended = new ArrayList<>();
         ArrayList<AppTwinStore.App> others = new ArrayList<>();
         for (AppTwinStore.App app : mModel.apps) {
-            if (!app.label.toString().toLowerCase(Locale.ROOT).contains(query)
-                    && !app.packageName.toLowerCase(Locale.ROOT).contains(query)) continue;
+            if (!app.searchLabel.contains(query) && !app.searchPackage.contains(query)) continue;
             (RECOMMENDED.contains(app.packageName) ? recommended : others).add(app);
         }
         addApps("recommended", R.string.app_twin_recommended, recommended);
@@ -137,10 +136,11 @@ public final class AppTwinsSettings extends SettingsPreferenceFragment {
             row("empty", getString(R.string.app_twin_no_results), null, null);
         }
         // Interrupted or archived entries must remain manageable even without a launcher entry.
+        if (!query.isEmpty() || mModel.twins.isEmpty()) return;
         List<AppTwinStore.Twin> unavailable = mModel.twins.stream().filter(twin ->
                 mModel.apps.stream().noneMatch(app -> app.packageName.equals(twin.packageName)))
                 .toList();
-        if (!unavailable.isEmpty() && query.isEmpty()) {
+        if (!unavailable.isEmpty()) {
             category("unavailable", R.string.app_twin_other_instances);
             addTwins(unavailable);
         }

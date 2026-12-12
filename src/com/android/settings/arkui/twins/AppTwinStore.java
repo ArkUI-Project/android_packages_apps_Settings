@@ -29,7 +29,9 @@ import com.android.settings.R;
 
 import java.text.Collator;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -69,10 +71,14 @@ public final class AppTwinStore {
         final String packageName;
         final CharSequence label;
         final Drawable icon;
+        final String searchLabel;
+        final String searchPackage;
         App(ApplicationInfo info, PackageManager pm) {
             packageName = info.packageName;
             label = info.loadLabel(pm);
             icon = info.loadIcon(pm);
+            searchLabel = label.toString().toLowerCase(Locale.ROOT);
+            searchPackage = packageName.toLowerCase(Locale.ROOT);
         }
     }
 
@@ -98,11 +104,24 @@ public final class AppTwinStore {
     }
 
     List<App> apps() {
+        // Resolve these categories once for the list. Creation still rechecks
+        // the selected package against the current PackageManager state.
+        HashSet<String> excluded = new HashSet<>();
+        for (ResolveInfo ime : mPackages.queryIntentServices(new Intent(InputMethod.SERVICE_INTERFACE),
+                PackageManager.MATCH_DISABLED_COMPONENTS)) {
+            excluded.add(ime.serviceInfo.packageName);
+        }
+        for (ResolveInfo home : mPackages.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)) {
+            excluded.add(home.activityInfo.packageName);
+        }
         TreeMap<String, App> unique = new TreeMap<>();
         for (ResolveInfo info : mPackages.queryIntentActivities(
                 new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
             ApplicationInfo app = info.activityInfo.applicationInfo;
-            if (eligible(app)) unique.put(app.packageName, new App(app, mPackages));
+            if (isCandidate(app) && !excluded.contains(app.packageName)) {
+                unique.computeIfAbsent(app.packageName, key -> new App(app, mPackages));
+            }
         }
         ArrayList<App> result = new ArrayList<>(unique.values());
         Collator collator = Collator.getInstance();
@@ -110,11 +129,15 @@ public final class AppTwinStore {
         return result;
     }
 
+    private boolean isCandidate(ApplicationInfo app) {
+        return UserHandle.getAppId(app.uid) >= Process.FIRST_APPLICATION_UID && app.enabled
+                && (app.flags & ApplicationInfo.FLAG_PERSISTENT) == 0
+                && !app.packageName.equals(mContext.getPackageName())
+                && !app.packageName.startsWith("org.arkui.");
+    }
+
     private boolean eligible(ApplicationInfo app) {
-        if (UserHandle.getAppId(app.uid) < Process.FIRST_APPLICATION_UID || !app.enabled
-                || (app.flags & ApplicationInfo.FLAG_PERSISTENT) != 0
-                || app.packageName.equals(mContext.getPackageName())
-                || app.packageName.startsWith("org.arkui.")) return false;
+        if (!isCandidate(app)) return false;
         if (!mPackages.queryIntentServices(new Intent(InputMethod.SERVICE_INTERFACE)
                 .setPackage(app.packageName), PackageManager.MATCH_DISABLED_COMPONENTS).isEmpty()) {
             return false;
