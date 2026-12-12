@@ -41,6 +41,12 @@
         settings:searchable="false"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.ArkuiVersionPreferenceController"/>
 
+    <Preference
+        android:key="arkui_phh_treble"
+        android:title="@string/arkui_phh_treble_title"
+        settings:searchable="false"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.PhhTreblePreferenceController"/>
+
     <!-- LineageOS base version -->
     <Preference
         android:key="lineage_version"

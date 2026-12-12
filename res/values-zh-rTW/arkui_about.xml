@@ -3,6 +3,9 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="arkui_version_title">ArkUI 版本</string>
+    <string name="arkui_phh_treble_title">PHH Treble 設定</string>
+    <string name="arkui_phh_treble_vanilla">ARM64 GSI · 原生版（Vanilla）</string>
+    <string name="arkui_phh_treble_gms">ARM64 GSI · Google 行動服務版（GMS）</string>
     <string name="arkui_about_system_label">作業系統</string>
     <string name="arkui_about_lineage_base">基於 LineageOS %1$s</string>
     <string name="arkui_about_device_category">此裝置</string>

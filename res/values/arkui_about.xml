@@ -4,6 +4,9 @@
 <resources>
     <string name="arkui_about_brand" translatable="false">ArkUI</string>
     <string name="arkui_version_title">ArkUI version</string>
+    <string name="arkui_phh_treble_title">PHH Treble settings</string>
+    <string name="arkui_phh_treble_vanilla">ARM64 GSI · Vanilla</string>
+    <string name="arkui_phh_treble_gms">ARM64 GSI · Google Mobile Services</string>
     <string name="arkui_about_system_label">Operating system</string>
     <string name="arkui_about_lineage_base">Based on LineageOS %1$s</string>
     <string name="arkui_about_device_category">This device</string>
