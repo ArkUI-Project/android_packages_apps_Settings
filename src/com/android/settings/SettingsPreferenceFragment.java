@@ -48,6 +48,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.core.InstrumentedPreferenceFragment;
+import com.android.settings.core.SettingsBaseActivity;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
 import com.android.settings.restriction.UserRestrictionBindingHelper;
@@ -134,6 +135,7 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     private boolean mPreferenceHighlighted = false;
 
     private @Nullable UserRestrictionBindingHelper mUserRestrictionBindingHelper;
+    private @Nullable RecyclerView mRegisteredEdgeToEdgeListView;
 
     @Override
     public void onAttach(Context context) {
@@ -169,6 +171,30 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         mPinnedHeaderFrameLayout = root.findViewById(R.id.pinned_header);
         mAppBarLayout = getActivity().findViewById(R.id.app_bar);
         return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        final Activity activity = getActivity();
+        final RecyclerView listView = getListView();
+        if (activity instanceof SettingsBaseActivity && listView != null) {
+            mRegisteredEdgeToEdgeListView = listView;
+            ((SettingsBaseActivity) activity).registerEdgeToEdgeScrollingView(listView);
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (mRegisteredEdgeToEdgeListView != null) {
+            final Activity activity = getActivity();
+            if (activity instanceof SettingsBaseActivity) {
+                ((SettingsBaseActivity) activity)
+                        .unregisterEdgeToEdgeScrollingView(mRegisteredEdgeToEdgeListView);
+            }
+            mRegisteredEdgeToEdgeListView = null;
+        }
+        super.onDestroyView();
     }
 
     @Override

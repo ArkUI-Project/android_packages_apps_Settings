@@ -347,6 +347,7 @@ public class SettingsActivity extends SettingsBaseActivity
             View buttonBar = findViewById(R.id.button_bar);
             if (buttonBar != null) {
                 buttonBar.setVisibility(View.VISIBLE);
+                refreshEdgeToEdgeBottomPadding();
 
                 Button backButton = findViewById(R.id.back_button);
                 backButton.setOnClickListener(v -> {

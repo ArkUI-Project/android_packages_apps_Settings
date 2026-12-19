@@ -35,7 +35,11 @@ import android.widget.Toolbar;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 import com.android.settings.SubSettings;
@@ -57,7 +61,9 @@ import com.google.android.setupcompat.util.WizardManagerHelper;
 import com.google.android.setupdesign.transition.TransitionHelper;
 import com.google.android.setupdesign.util.ThemeHelper;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.WeakHashMap;
 
 /** Base activity for Settings pages */
 public class SettingsBaseActivity extends FragmentActivity implements CategoryHandler,
@@ -87,6 +93,10 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     private Toolbar mToolbar;
 
     private CollapsingToolbarDelegate mToolbardelegate;
+    private final ArrayList<RecyclerView> mEdgeToEdgeScrollingViews = new ArrayList<>();
+    private final WeakHashMap<RecyclerView, Integer> mInitialBottomPaddings = new WeakHashMap<>();
+    private int mEdgeToEdgeBottomPadding;
+    private boolean mEdgeToEdgeEnabled;
 
     @Override
     public CategoryMixin getCategoryMixin() {
@@ -122,7 +132,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         }
         final long startTime = System.currentTimeMillis();
         if (!isAnySetupWizard) {
-            Utils.setupEdgeToEdge(this);
+            setupEdgeToEdgeInsets();
             hideInternalActionBar();
         }
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
@@ -304,6 +314,92 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         return intent.getIntExtra(EXTRA_PAGE_TRANSITION_TYPE, TransitionType.TRANSITION_NONE);
     }
 
+    private void setupEdgeToEdgeInsets() {
+        mEdgeToEdgeEnabled = true;
+        final int bottomSpacing = getResources().getDimensionPixelSize(
+                R.dimen.settings_bottom_safe_spacing);
+        final View content = findViewById(android.R.id.content);
+        if (content == null) {
+            return;
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
+            final Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime()
+                            | WindowInsetsCompat.Type.displayCutout());
+            final int newInsetsTop = getWindow().getDecorView().getRootWindowInsets()
+                    .getInsets(WindowInsetsCompat.Type.statusBars()
+                            | WindowInsetsCompat.Type.captionBar()).top;
+            final int bottomInset = Math.max(insets.bottom, windowInsets.getInsets(
+                    WindowInsetsCompat.Type.mandatorySystemGestures()).bottom);
+            mEdgeToEdgeBottomPadding = bottomInset + bottomSpacing;
+            v.setPadding(insets.left, newInsetsTop, insets.right, v.getPaddingBottom());
+            applyEdgeToEdgeBottomPadding();
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    /**
+     * Delegates bottom safe-area inset padding to a scrolling preference list so items scroll
+     * cleanly behind the gesture bar without hard clipping above it.
+     */
+    public void registerEdgeToEdgeScrollingView(@NonNull RecyclerView listView) {
+        if (!mEdgeToEdgeEnabled) {
+            return;
+        }
+        if (!mInitialBottomPaddings.containsKey(listView)) {
+            mInitialBottomPaddings.put(listView, listView.getPaddingBottom());
+        }
+        if (!mEdgeToEdgeScrollingViews.contains(listView)) {
+            mEdgeToEdgeScrollingViews.add(listView);
+        }
+        applyEdgeToEdgeBottomPadding();
+    }
+
+    /** Stops delegating bottom safe-area inset padding to the given list view. */
+    public void unregisterEdgeToEdgeScrollingView(@NonNull RecyclerView listView) {
+        if (!mEdgeToEdgeScrollingViews.remove(listView)) {
+            return;
+        }
+        final Integer base = mInitialBottomPaddings.remove(listView);
+        if (base != null) {
+            listView.setPadding(listView.getPaddingLeft(), listView.getPaddingTop(),
+                    listView.getPaddingRight(), base);
+        }
+        applyEdgeToEdgeBottomPadding();
+    }
+
+    /** Re-evaluates whether bottom safe-area padding belongs on the root content or list view. */
+    protected void refreshEdgeToEdgeBottomPadding() {
+        if (mEdgeToEdgeEnabled) {
+            applyEdgeToEdgeBottomPadding();
+        }
+    }
+
+    private void applyEdgeToEdgeBottomPadding() {
+        final View content = findViewById(android.R.id.content);
+        if (content == null) {
+            return;
+        }
+        final View buttonBar = findViewById(R.id.button_bar);
+        final boolean hasBottomBar = buttonBar != null
+                && buttonBar.getVisibility() == View.VISIBLE;
+        final View floatingToolbar = findViewById(
+                com.android.settingslib.collapsingtoolbar.R.id.floating_toolbar);
+        final boolean hasFloatingToolbar = floatingToolbar != null
+                && floatingToolbar.getVisibility() == View.VISIBLE;
+        final boolean delegateToList = !mEdgeToEdgeScrollingViews.isEmpty()
+                && !hasBottomBar && !hasFloatingToolbar;
+        content.setPadding(content.getPaddingLeft(), content.getPaddingTop(),
+                content.getPaddingRight(), delegateToList ? 0 : mEdgeToEdgeBottomPadding);
+        for (RecyclerView rv : mEdgeToEdgeScrollingViews) {
+            final Integer base = mInitialBottomPaddings.get(rv);
+            final int initialBottom = base != null ? base : 0;
+            rv.setClipToPadding(false);
+            rv.setPadding(rv.getPaddingLeft(), rv.getPaddingTop(), rv.getPaddingRight(),
+                    delegateToList ? initialBottom + mEdgeToEdgeBottomPadding : initialBottom);
+        }
+    }
+
     /**
      * This internal ActionBar will be appeared automatically when the
      * Utils.setupEdgeToEdge is invoked.
@@ -403,6 +499,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     @Override
     public void setFloatingToolbarVisibility(boolean visible) {
         getToolbarDelegate().setFloatingToolbarVisibility(visible);
+        refreshEdgeToEdgeBottomPadding();
     }
 
     @Override
