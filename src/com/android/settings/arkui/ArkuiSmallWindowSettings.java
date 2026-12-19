@@ -65,7 +65,7 @@ public class ArkuiSmallWindowSettings extends DashboardFragment
             Settings.System.POP_UP_DOUBLE_TAP_ACTION,
     };
     private static final int[] CHOICE_DEFAULTS = {
-            SmallWindowSettings.MODE_FLYME, 1, 0, 0, 1,
+            SmallWindowSettings.MODE_FLYME, 1, 0, 0, 3,
     };
     private static final String[] APP_KEYS = {
             Settings.System.ARKUI_SMALL_WINDOW_BLACKLIST,
