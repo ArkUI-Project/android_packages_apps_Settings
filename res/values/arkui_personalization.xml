@@ -43,6 +43,9 @@
     <string name="arkui_font_size_summary">Adjust font size, display size and bold text with a preview</string>
     <string name="arkui_font_note">Google Sans Flex remains the default. The selection changes system interface fonts immediately; apps with their own fonts may keep them. Unsupported characters, including Chinese in Latin-only fonts, use system fallback fonts. Font licenses are available in the system open-source licenses.</string>
     <string name="arkui_personalization_save_error">Could not save the selection</string>
+    <string name="arkui_advanced_material_title">Advanced material</string>
+    <string name="arkui_advanced_material_summary">Apply optical refraction, specular edge lighting and rich glass shading to system blur surfaces</string>
+    <string name="arkui_advanced_material_keywords">advanced material, blur, glass, frost, refraction, texture</string>
     <string name="arkui_compatibility_title">Advanced compatibility</string>
     <string name="arkui_compatibility_summary">Screenshot restrictions, APK signatures and app downgrades</string>
     <string name="arkui_capture_category">Screen capture</string>

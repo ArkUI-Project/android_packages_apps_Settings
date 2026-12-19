@@ -27,4 +27,11 @@
         android:icon="@drawable/ic_settings_wallpaper_filled"
         android:fragment="com.android.settings.arkui.depth.ArkuiDepthWallpaperSettings" />
 
+    <SwitchPreferenceCompat android:key="arkui_advanced_material"
+        android:title="@string/arkui_advanced_material_title"
+        android:summary="@string/arkui_advanced_material_summary"
+        android:icon="@drawable/ic_settings_personalization"
+        app:keywords="@string/arkui_advanced_material_keywords"
+        app:controller="com.android.settings.arkui.personalization.ArkuiAdvancedMaterialPreferenceController" />
+
 </PreferenceScreen>

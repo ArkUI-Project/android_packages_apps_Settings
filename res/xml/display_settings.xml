@@ -107,6 +107,13 @@
             android:fragment="com.android.settings.display.darkmode.DarkModeSettingsFragment"
             settings:keywords="@string/keywords_dark_ui_mode"/>
 
+        <SwitchPreferenceCompat
+            android:key="arkui_display_advanced_material"
+            android:title="@string/arkui_advanced_material_title"
+            android:summary="@string/arkui_advanced_material_summary"
+            settings:searchable="false"
+            settings:controller="com.android.settings.arkui.personalization.ArkuiAdvancedMaterialPreferenceController"/>
+
     </PreferenceCategory>
 
     <PreferenceCategory

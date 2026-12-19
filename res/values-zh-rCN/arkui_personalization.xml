@@ -43,6 +43,9 @@
     <string name="arkui_font_size_summary">结合预览调节字体大小、显示大小与粗体文字</string>
     <string name="arkui_font_note">默认字体仍为 Google Sans Flex。选择后即时更新系统界面字体；应用自带字体可能保持原样。字体未覆盖的字符（如部分字体中的中文）会使用系统回退字体。字体许可可在系统开源许可中查看。</string>
     <string name="arkui_personalization_save_error">无法保存此选择</string>
+    <string name="arkui_advanced_material_title">高级材质</string>
+    <string name="arkui_advanced_material_summary">为系统模糊界面启用光学折射、高光边缘与细腻玻璃质感</string>
+    <string name="arkui_advanced_material_keywords">高级材质, 模糊, 毛玻璃, 玻璃, 材质, 折射</string>
     <string name="arkui_compatibility_title">高级兼容性</string>
     <string name="arkui_compatibility_summary">截图限制、APK 签名与应用降级</string>
     <string name="arkui_capture_category">屏幕截取</string>
