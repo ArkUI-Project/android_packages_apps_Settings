@@ -178,17 +178,6 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         super.onViewCreated(view, savedInstanceState);
         final Activity activity = getActivity();
         final RecyclerView listView = getListView();
-        if (savedInstanceState == null && activity instanceof SettingsActivity
-                && getParentFragment() == null
-                && activity.getIntent().getStringExtra(EXTRA_FRAGMENT_ARG_KEY) == null
-                && (getArguments() == null || getArguments().getString(EXTRA_FRAGMENT_ARG_KEY) == null)) {
-            if (mAppBarLayout != null) {
-                mAppBarLayout.setExpanded(true, false);
-            }
-            if (listView != null) {
-                listView.scrollToPosition(0);
-            }
-        }
         if (activity instanceof SettingsBaseActivity && listView != null) {
             mRegisteredEdgeToEdgeListView = listView;
             ((SettingsBaseActivity) activity).registerEdgeToEdgeScrollingView(listView);

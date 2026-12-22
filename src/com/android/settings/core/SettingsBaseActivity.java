@@ -22,6 +22,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.TypedArray;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.SystemProperties;
 import android.text.TextUtils;
@@ -61,9 +62,9 @@ import com.google.android.setupcompat.util.WizardManagerHelper;
 import com.google.android.setupdesign.transition.TransitionHelper;
 import com.google.android.setupdesign.util.ThemeHelper;
 
-import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.WeakHashMap;
+import java.util.Map;
 
 /** Base activity for Settings pages */
 public class SettingsBaseActivity extends FragmentActivity implements CategoryHandler,
@@ -93,8 +94,8 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     private Toolbar mToolbar;
 
     private CollapsingToolbarDelegate mToolbardelegate;
-    private final ArrayList<RecyclerView> mEdgeToEdgeScrollingViews = new ArrayList<>();
-    private final WeakHashMap<RecyclerView, Integer> mInitialBottomPaddings = new WeakHashMap<>();
+    private final Map<RecyclerView, BottomInsetDecoration> mEdgeToEdgeScrollingViews =
+            new IdentityHashMap<>();
     private int mEdgeToEdgeBottomPadding;
     private boolean mEdgeToEdgeEnabled;
 
@@ -343,28 +344,22 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
      * cleanly behind the gesture bar without hard clipping above it.
      */
     public void registerEdgeToEdgeScrollingView(@NonNull RecyclerView listView) {
-        if (!mEdgeToEdgeEnabled) {
+        if (!mEdgeToEdgeEnabled || mEdgeToEdgeScrollingViews.containsKey(listView)) {
             return;
         }
-        if (!mInitialBottomPaddings.containsKey(listView)) {
-            mInitialBottomPaddings.put(listView, listView.getPaddingBottom());
-        }
-        if (!mEdgeToEdgeScrollingViews.contains(listView)) {
-            mEdgeToEdgeScrollingViews.add(listView);
-        }
+        final BottomInsetDecoration decoration = new BottomInsetDecoration();
+        mEdgeToEdgeScrollingViews.put(listView, decoration);
+        listView.addItemDecoration(decoration);
         applyEdgeToEdgeBottomPadding();
     }
 
-    /** Stops delegating bottom safe-area inset padding to the given list view. */
+    /** Stops delegating the bottom safe area to the given list view. */
     public void unregisterEdgeToEdgeScrollingView(@NonNull RecyclerView listView) {
-        if (!mEdgeToEdgeScrollingViews.remove(listView)) {
+        final BottomInsetDecoration decoration = mEdgeToEdgeScrollingViews.remove(listView);
+        if (decoration == null) {
             return;
         }
-        final Integer base = mInitialBottomPaddings.remove(listView);
-        if (base != null) {
-            listView.setPadding(listView.getPaddingLeft(), listView.getPaddingTop(),
-                    listView.getPaddingRight(), base);
-        }
+        listView.removeItemDecoration(decoration);
         applyEdgeToEdgeBottomPadding();
     }
 
@@ -391,12 +386,35 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
                 && !hasBottomBar && !hasFloatingToolbar;
         content.setPadding(content.getPaddingLeft(), content.getPaddingTop(),
                 content.getPaddingRight(), delegateToList ? 0 : mEdgeToEdgeBottomPadding);
-        for (RecyclerView rv : mEdgeToEdgeScrollingViews) {
-            final Integer base = mInitialBottomPaddings.get(rv);
-            final int initialBottom = base != null ? base : 0;
-            rv.setClipToPadding(false);
-            rv.setPadding(rv.getPaddingLeft(), rv.getPaddingTop(), rv.getPaddingRight(),
-                    delegateToList ? initialBottom + mEdgeToEdgeBottomPadding : initialBottom);
+        final int trailingSpace = delegateToList ? mEdgeToEdgeBottomPadding : 0;
+        mEdgeToEdgeScrollingViews.forEach((list, decoration) ->
+                decoration.setBottomInset(list, trailingSpace));
+    }
+
+    private static final class BottomInsetDecoration extends RecyclerView.ItemDecoration {
+        private int mBottomInset;
+
+        void setBottomInset(RecyclerView list, int bottomInset) {
+            if (mBottomInset == bottomInset) {
+                return;
+            }
+            mBottomInset = bottomInset;
+            if (list.isComputingLayout()) {
+                list.post(list::invalidateItemDecorations);
+            } else {
+                list.invalidateItemDecorations();
+            }
+        }
+
+        @Override
+        public void getItemOffsets(@NonNull Rect outRect, @NonNull View view,
+                @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+            // Keep the safe area after the last preference so it does not shorten the viewport.
+            final int position = parent.getChildAdapterPosition(view);
+            final RecyclerView.Adapter<?> adapter = parent.getAdapter();
+            final boolean last = adapter != null && position != RecyclerView.NO_POSITION
+                    && position == adapter.getItemCount() - 1;
+            outRect.set(0, 0, 0, last ? mBottomInset : 0);
         }
     }
 
