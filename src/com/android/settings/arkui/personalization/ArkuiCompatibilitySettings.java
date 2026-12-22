@@ -16,7 +16,6 @@ public final class ArkuiCompatibilitySettings extends PersonalizationPreferenceF
         bind(DISABLE_UPDATE_SIGNATURE_CHECK, Table.GLOBAL, 0);
         bind(DISABLE_APK_SIGNATURE_VERIFICATION, Table.GLOBAL, 0);
         bind(ALLOW_APP_DOWNGRADE, Table.GLOBAL, 0);
-        bind(HIDE_LINEAGE_TRACES, Table.GLOBAL, 0);
     }
     @Override protected void afterRefresh() {
         final boolean owner = requireContext().getUserId() == 0
@@ -24,7 +23,6 @@ public final class ArkuiCompatibilitySettings extends PersonalizationPreferenceF
         findPreference(DISABLE_UPDATE_SIGNATURE_CHECK).setEnabled(owner);
         findPreference(DISABLE_APK_SIGNATURE_VERIFICATION).setEnabled(owner);
         findPreference(ALLOW_APP_DOWNGRADE).setEnabled(owner);
-        findPreference(HIDE_LINEAGE_TRACES).setEnabled(owner);
         findPreference("arkui_compatibility_owner_note").setVisible(!owner);
     }
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =

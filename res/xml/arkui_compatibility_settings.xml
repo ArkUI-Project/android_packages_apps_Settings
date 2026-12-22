@@ -21,11 +21,6 @@
             android:summary="@string/arkui_downgrade_summary" android:persistent="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="@string/arkui_environment_category">
-        <SwitchPreferenceCompat android:key="arkui_hide_lineage_traces" android:title="@string/arkui_hide_lineage_title"
-            android:summary="@string/arkui_hide_lineage_summary" android:persistent="false" />
-    </PreferenceCategory>
-
     <com.android.settingslib.widget.FooterPreference android:key="arkui_compatibility_owner_note"
         android:title="@string/arkui_compatibility_owner_note" android:selectable="false" />
 
