@@ -25,6 +25,8 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.view.WindowManager;
 
+import androidx.preference.SwitchPreferenceCompat;
+
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -86,12 +88,22 @@ public class GestureNavigationSettingsFragment extends DashboardFragment {
         initSliderPreference(LEFT_EDGE_SEEKBAR_KEY);
         initSliderPreference(RIGHT_EDGE_SEEKBAR_KEY);
         initTutorialButton();
+
+        final String key = Settings.Secure.ARKUI_PREDICTIVE_BACK_ANIMATION;
+        final SwitchPreferenceCompat predictiveBack = findPreference(key);
+        predictiveBack.setOnPreferenceChangeListener((preference, enabled) ->
+                Settings.Secure.putInt(requireContext().getContentResolver(), key,
+                        (Boolean) enabled ? 1 : 0));
     }
 
     @Override
     public void onResume() {
         super.onResume();
 
+        final String key = Settings.Secure.ARKUI_PREDICTIVE_BACK_ANIMATION;
+        final SwitchPreferenceCompat predictiveBack = findPreference(key);
+        predictiveBack.setChecked(Settings.Secure.getInt(
+                requireContext().getContentResolver(), key, 1) != 0);
         mWindowManager.addView(mIndicatorView, mIndicatorView.getLayoutParams(
                 getActivity().getWindow().getAttributes()));
     }

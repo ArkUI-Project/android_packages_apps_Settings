@@ -54,6 +54,12 @@
 
     </PreferenceCategory>
 
+    <SwitchPreferenceCompat
+        android:key="arkui_predictive_back_animation"
+        android:title="@string/arkui_predictive_back_animation_title"
+        android:summary="@string/arkui_predictive_back_animation_summary"
+        android:persistent="false" />
+
     <PreferenceCategory
         android:key="back_sensitivity_category"
         android:persistent="false"
