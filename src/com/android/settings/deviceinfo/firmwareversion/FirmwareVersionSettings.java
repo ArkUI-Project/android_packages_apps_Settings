@@ -18,18 +18,59 @@ package com.android.settings.deviceinfo.firmwareversion;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;
+import android.content.Intent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.preference.Preference;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.deviceinfo.BuildNumberPreferenceController;
 import com.android.settings.flags.Flags;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
 @SearchIndexable
 public class FirmwareVersionSettings extends DashboardFragment {
+
+    private static final String KEY_BUILD_NUMBER = "os_build_number";
+    private BuildNumberPreferenceController mBuildNumberPreferenceController;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        mBuildNumberPreferenceController =
+                new BuildNumberPreferenceController(context, KEY_BUILD_NUMBER);
+        mBuildNumberPreferenceController.setHost(this);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (mBuildNumberPreferenceController != null) {
+            mBuildNumberPreferenceController.onStart();
+        }
+    }
+
+    @Override
+    public boolean onPreferenceTreeClick(Preference preference) {
+        if (mBuildNumberPreferenceController != null
+                && mBuildNumberPreferenceController.handlePreferenceTreeClick(preference)) {
+            return true;
+        }
+        return super.onPreferenceTreeClick(preference);
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (mBuildNumberPreferenceController != null
+                && mBuildNumberPreferenceController.onActivityResult(
+                        requestCode, resultCode, data)) {
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
