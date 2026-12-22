@@ -49,7 +49,7 @@ class SimpleBuildNumberPreference :
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
-        preference.isSelectable = false
+        preference.isSelectable = true
         preference.isCopyingEnabled = true
     }
 }
