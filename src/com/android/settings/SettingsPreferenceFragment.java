@@ -178,7 +178,8 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         super.onViewCreated(view, savedInstanceState);
         final Activity activity = getActivity();
         final RecyclerView listView = getListView();
-        if (savedInstanceState == null && activity instanceof SubSettings
+        if (savedInstanceState == null && activity instanceof SettingsActivity
+                && getParentFragment() == null
                 && activity.getIntent().getStringExtra(EXTRA_FRAGMENT_ARG_KEY) == null
                 && (getArguments() == null || getArguments().getString(EXTRA_FRAGMENT_ARG_KEY) == null)) {
             if (mAppBarLayout != null) {
