@@ -11,8 +11,6 @@
      limitations under the License. -->
 <resources>
     <dimen name="arkui_home_bottom_spacing">@dimen/settings_bottom_safe_spacing</dimen>
-    <dimen name="arkui_home_drawer_top_spacing">8dp</dimen>
-    <dimen name="arkui_home_drawer_min_peek_height">180dp</dimen>
     <string name="arkui_home_storage_usage">%1$s / %2$s</string>
     <string name="arkui_home_android_label" translatable="false">Android</string>
     <string name="arkui_features_title">Special features</string>
