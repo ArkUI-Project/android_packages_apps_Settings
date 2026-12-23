@@ -5,11 +5,6 @@
     <com.android.settingslib.widget.TopIntroPreference
         android:title="@string/arkui_system_bar_motion_intro" />
     <com.android.settingslib.widget.AppSwitchPreference
-        android:key="arkui_status_bar_follow"
-        android:title="@string/arkui_status_bar_follow_title"
-        android:summary="@string/arkui_status_bar_follow_summary"
-        android:persistent="false" />
-    <com.android.settingslib.widget.AppSwitchPreference
         android:key="arkui_navigation_bar_follow"
         android:title="@string/arkui_navigation_bar_follow_title"
         android:summary="@string/arkui_navigation_bar_follow_summary"

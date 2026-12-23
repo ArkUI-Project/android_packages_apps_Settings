@@ -24,8 +24,9 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
     private final ContentObserver mObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
         @Override public void onChange(boolean selfChange) { if (isAdded()) refresh(); }
     };
-    private static final String[] KEYS = {Settings.System.ARKUI_STATUS_BAR_FOLLOW,
-            Settings.System.ARKUI_NAVIGATION_BAR_FOLLOW, Settings.System.ARKUI_NAVIGATION_BAR_FADE};
+    private static final String NAVIGATION_FOLLOW = Settings.System.ARKUI_NAVIGATION_BAR_FOLLOW;
+    private static final String NAVIGATION_FADE = Settings.System.ARKUI_NAVIGATION_BAR_FADE;
+    private static final String[] KEYS = {NAVIGATION_FOLLOW, NAVIGATION_FADE};
 
     @Override public int getMetricsCategory() { return SettingsEnums.SETTINGS_SYSTEM_CATEGORY; }
     @Override protected String getLogTag() { return "ArkuiSystemBarMotion"; }
@@ -33,19 +34,16 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        for (int i = 0; i < 2; i++) {
-            String key = KEYS[i];
-            findPreference(key).setOnPreferenceChangeListener((preference, value) ->
-                    Settings.System.putInt(requireContext().getContentResolver(), key,
-                            (Boolean) value ? 1 : 0));
-        }
-        SliderPreference fade = findPreference(KEYS[2]);
+        findPreference(NAVIGATION_FOLLOW).setOnPreferenceChangeListener((preference, value) ->
+                Settings.System.putInt(requireContext().getContentResolver(), NAVIGATION_FOLLOW,
+                        (Boolean) value ? 1 : 0));
+        SliderPreference fade = findPreference(NAVIGATION_FADE);
         fade.setMin(200); fade.setMax(1200); fade.setSliderIncrement(20);
         fade.setShowSliderValue(true); fade.setUpdatesContinuously(false);
         fade.setSliderContentDescription(getString(R.string.arkui_navigation_bar_fade_title));
         fade.setLabelFormater(value -> getString(R.string.arkui_navigation_bar_fade_value, Math.round(value)));
         fade.setOnPreferenceChangeListener((preference, value) ->
-                Settings.System.putInt(requireContext().getContentResolver(), KEYS[2], (Integer) value));
+                Settings.System.putInt(requireContext().getContentResolver(), NAVIGATION_FADE, (Integer) value));
     }
 
     @Override public void onResume() {
@@ -64,18 +62,17 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
     private void refresh() {
         var resolver = requireContext().getContentResolver();
         boolean gestures = SystemBarFollowSettings.isGestureNavigation(requireContext());
-        for (int i = 0; i < 2; i++) {
-            TwoStatePreference toggle = findPreference(KEYS[i]);
-            toggle.setChecked(Settings.System.getInt(resolver, KEYS[i], 1) != 0);
-            toggle.setEnabled(i == 0 || gestures);
-        }
-        findPreference(KEYS[1]).setSummary(gestures ? R.string.arkui_navigation_bar_follow_summary
+        boolean enabled = Settings.System.getInt(resolver, NAVIGATION_FOLLOW, 1) != 0;
+        TwoStatePreference toggle = findPreference(NAVIGATION_FOLLOW);
+        toggle.setChecked(enabled);
+        toggle.setEnabled(gestures);
+        toggle.setSummary(gestures ? R.string.arkui_navigation_bar_follow_summary
                 : R.string.arkui_navigation_bar_follow_requires_gestures);
-        SliderPreference fade = findPreference(KEYS[2]);
+        SliderPreference fade = findPreference(NAVIGATION_FADE);
         int duration = SystemBarFollowSettings.fadeDuration(requireContext(),
                 android.os.UserHandle.myUserId());
         fade.setValue(duration); fade.setSummary(getString(R.string.arkui_navigation_bar_fade_value, duration));
-        fade.setEnabled(gestures && Settings.System.getInt(resolver, KEYS[1], 1) != 0);
+        fade.setEnabled(gestures && enabled);
     }
 
     private static boolean available(Context context) {
