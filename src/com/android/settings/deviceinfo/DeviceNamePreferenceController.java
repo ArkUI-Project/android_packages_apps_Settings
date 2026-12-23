@@ -23,6 +23,7 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.text.SpannedString;
 
 import androidx.annotation.NonNull;
@@ -78,11 +79,14 @@ public class DeviceNamePreferenceController extends BasePreferenceController
     }
 
     private void initializeDeviceName() {
-        mDeviceName = Settings.Global.getString(mContext.getContentResolver(),
+        mDeviceName = getDeviceName(mContext);
+    }
+
+    /** Returns the configured device name or the same default shown in Settings. */
+    public static String getDeviceName(Context context) {
+        final String name = Settings.Global.getString(context.getContentResolver(),
                 Settings.Global.DEVICE_NAME);
-        if (mDeviceName == null) {
-            mDeviceName = Build.MODEL;
-        }
+        return TextUtils.isEmpty(name) ? Build.MODEL : name;
     }
 
     @Override
