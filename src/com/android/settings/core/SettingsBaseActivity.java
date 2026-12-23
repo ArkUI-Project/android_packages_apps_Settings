@@ -35,6 +35,7 @@ import android.widget.Toolbar;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -154,6 +155,12 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
                     findViewById(com.android.settingslib.collapsingtoolbar.R.id.collapsing_toolbar);
             mAppBarLayout = findViewById(R.id.app_bar);
             getToolbarDelegate().initCollapsingToolbar(mCollapsingToolbarLayout, mAppBarLayout);
+            if (mAppBarLayout != null) {
+                installSettingsScrollingBehavior();
+                if (savedInstanceState == null) {
+                    mAppBarLayout.setExpanded(true, false);
+                }
+            }
         } else {
             super.setContentView(R.layout.settings_base_layout);
         }
@@ -184,6 +191,26 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         if (DEBUG_TIMING) {
             Log.d(TAG, "onCreate took " + (System.currentTimeMillis() - startTime) + " ms");
         }
+    }
+
+    private void installSettingsScrollingBehavior() {
+        final View content = findViewById(R.id.content_frame);
+        if (content == null
+                || !(content.getLayoutParams() instanceof CoordinatorLayout.LayoutParams params)
+                || !(params.getBehavior() instanceof AppBarLayout.ScrollingViewBehavior)) {
+            return;
+        }
+        params.setBehavior(new AppBarLayout.ScrollingViewBehavior() {
+            @Override
+            public boolean onRequestChildRectangleOnScreen(@NonNull CoordinatorLayout parent,
+                    @NonNull View child, @NonNull Rect rectangle, boolean immediate) {
+                // Initial focus and loading updates can request an off-screen rectangle before
+                // the user scrolls. In touch mode this must not collapse the page's title.
+                return !child.isInTouchMode()
+                        && super.onRequestChildRectangleOnScreen(
+                                parent, child, rectangle, immediate);
+            }
+        });
     }
 
     @Override
