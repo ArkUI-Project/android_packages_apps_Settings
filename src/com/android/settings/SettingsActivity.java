@@ -46,7 +46,6 @@ import android.widget.Button;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import androidx.core.view.OneShotPreDrawListener;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -661,7 +660,6 @@ public class SettingsActivity extends SettingsBaseActivity
         if (page == null || page.getView() == null) {
             return;
         }
-        final View pageView = page.requireView();
         final RecyclerView list = page instanceof PreferenceFragmentCompat
                 ? ((PreferenceFragmentCompat) page).getListView() : null;
         if (list != null) {
@@ -669,11 +667,6 @@ public class SettingsActivity extends SettingsBaseActivity
             list.scrollToPosition(0);
         }
         mAppBarLayout.setExpanded(true, false);
-        OneShotPreDrawListener.add(pageView, () -> {
-            if (getSupportFragmentManager().findFragmentById(R.id.main_content) == page) {
-                mAppBarLayout.setExpanded(true, false);
-            }
-        });
     }
 
     @Override
