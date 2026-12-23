@@ -38,6 +38,8 @@ import com.android.settings.homepage.SettingsHomepageActivity;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.theme.R;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+
 /**
  *  Adapter for highlighting top level preferences
  */
@@ -192,6 +194,9 @@ public class HighlightableTopLevelPreferenceAdapter extends ArkuiHomepagePrefere
 
         mScrolled = true;
         Log.d(TAG, "Scroll to position " + mScrollPosition);
+        final View drawer = mHomepageActivity.findViewById(
+                com.android.settings.R.id.arkui_home_drawer);
+        BottomSheetBehavior.from(drawer).setState(BottomSheetBehavior.STATE_EXPANDED);
 
         final NestedScrollView scrollView = mHomepageActivity.findViewById(
                 com.android.settings.R.id.main_content_scrollable_container);

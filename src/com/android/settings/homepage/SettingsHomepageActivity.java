@@ -259,6 +259,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
         initSearchBarView();
         getLifecycle().addObserver(new ArkuiHomepageSummary(this));
+        new ArkuiHomepageDrawer(this);
 
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
         mCategoryMixin = new CategoryMixin(this);
