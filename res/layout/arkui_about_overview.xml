@@ -174,7 +174,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/model_info"
+                android:text="@string/my_device_info_device_name_preference_title"
                 android:textSize="14sp"
                 android:textColor="@color/settingslib_materialColorOnSecondaryContainer"/>
 

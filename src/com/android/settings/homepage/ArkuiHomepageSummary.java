@@ -16,14 +16,20 @@
 
 package com.android.settings.homepage;
 
+import static android.provider.Settings.Global.DEVICE_NAME;
+import static android.provider.Settings.Global.getUriFor;
+
 import android.app.usage.StorageStatsManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.StatFs;
 import android.os.storage.StorageManager;
 import android.text.format.Formatter;
@@ -37,6 +43,7 @@ import androidx.lifecycle.LifecycleOwner;
 import com.android.settings.R;
 import com.android.settings.Settings;
 import com.android.settings.activityembedding.ActivityEmbeddingRulesController;
+import com.android.settings.deviceinfo.DeviceNamePreferenceController;
 import com.android.settingslib.utils.ThreadUtils;
 
 import java.io.IOException;
@@ -47,6 +54,15 @@ final class ArkuiHomepageSummary implements DefaultLifecycleObserver {
     private final SettingsHomepageActivity mActivity;
     private boolean mStarted;
     private int mStorageGeneration;
+
+    private final ContentObserver mDeviceNameObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    updateDeviceName();
+                }
+            };
+
 
     private final BroadcastReceiver mBatteryReceiver = new BroadcastReceiver() {
         @Override
@@ -69,13 +85,18 @@ final class ArkuiHomepageSummary implements DefaultLifecycleObserver {
 
     ArkuiHomepageSummary(SettingsHomepageActivity activity) {
         mActivity = activity;
-        ((TextView) activity.findViewById(R.id.arkui_home_device_model)).setText(Build.MODEL);
+        updateDeviceName();
         ((TextView) activity.findViewById(R.id.arkui_home_android_version))
                 .setText(Build.VERSION.RELEASE);
         bindDestination(R.id.arkui_home_device_card, Settings.MyDeviceInfoActivity.class);
         bindDestination(R.id.arkui_home_battery_card, Settings.PowerUsageSummaryActivity.class);
         bindDestination(R.id.arkui_home_android_card, Settings.FirmwareVersionActivity.class);
         bindDestination(R.id.arkui_home_storage_card, Settings.StorageDashboardActivity.class);
+    }
+
+    private void updateDeviceName() {
+        final TextView name = mActivity.findViewById(R.id.arkui_home_device_model);
+        name.setText(DeviceNamePreferenceController.getDeviceName(mActivity));
     }
 
     private void bindDestination(int viewId, Class<?> destination) {
@@ -89,6 +110,9 @@ final class ArkuiHomepageSummary implements DefaultLifecycleObserver {
     @Override
     public void onStart(@NonNull LifecycleOwner owner) {
         mStarted = true;
+        mActivity.getContentResolver().registerContentObserver(
+                getUriFor(DEVICE_NAME), false, mDeviceNameObserver);
+        updateDeviceName();
         mActivity.registerReceiver(mBatteryReceiver,
                 new IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED);
         updateStorage();
@@ -97,6 +121,7 @@ final class ArkuiHomepageSummary implements DefaultLifecycleObserver {
     @Override
     public void onStop(@NonNull LifecycleOwner owner) {
         mStarted = false;
+        mActivity.getContentResolver().unregisterContentObserver(mDeviceNameObserver);
         mActivity.unregisterReceiver(mBatteryReceiver);
     }
 

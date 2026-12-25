@@ -16,9 +16,15 @@
 
 package com.android.settings.deviceinfo.aboutphone;
 
+import static android.provider.Settings.Global.DEVICE_NAME;
+import static android.provider.Settings.Global.getUriFor;
+
 import android.content.Context;
 import android.content.Intent;
+import android.database.ContentObserver;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,6 +35,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.android.settings.deviceinfo.DeviceNamePreferenceController;
 import com.android.settings.deviceinfo.ArkuiVersionInfo;
 import com.android.settings.system.SystemUpdateRepository;
 import com.android.settingslib.widget.LayoutPreference;
@@ -37,6 +44,15 @@ import com.android.settingslib.widget.NormalPaddingMixin;
 /** System overview that delegates navigation to the existing device-info preferences. */
 public class ArkuiAboutOverviewPreference extends LayoutPreference implements NormalPaddingMixin {
     private final LinearLayout mCards;
+
+    private final ContentObserver mDeviceNameObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    updateDeviceName();
+                }
+            };
+
 
     public ArkuiAboutOverviewPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -47,12 +63,26 @@ public class ArkuiAboutOverviewPreference extends LayoutPreference implements No
                 R.string.arkui_about_lineage_base,
                 ArkuiVersionInfo.getLineageBaseVersion(context)));
         ((TextView) findViewById(R.id.arkui_about_android_version)).setText(Build.VERSION.RELEASE);
-        ((TextView) findViewById(R.id.arkui_about_model)).setText(Build.MODEL);
+        updateDeviceName();
 
         mCards = findViewById(R.id.arkui_about_cards);
         // Use the actual pane width, including in split-screen and activity embedding.
         mCards.addOnLayoutChangeListener((view, left, top, right, bottom,
                 oldLeft, oldTop, oldRight, oldBottom) -> updateCardLayout(right - left));
+    }
+
+    @Override
+    public void onAttached() {
+        super.onAttached();
+        getContext().getContentResolver().registerContentObserver(
+                getUriFor(DEVICE_NAME), false, mDeviceNameObserver);
+        updateDeviceName();
+    }
+
+    @Override
+    public void onDetached() {
+        getContext().getContentResolver().unregisterContentObserver(mDeviceNameObserver);
+        super.onDetached();
     }
 
     @Override
@@ -68,6 +98,11 @@ public class ArkuiAboutOverviewPreference extends LayoutPreference implements No
         });
         bindCard(R.id.arkui_about_android_card, "firmware_version");
         bindCard(R.id.arkui_about_model_card, "device_model");
+    }
+
+    private void updateDeviceName() {
+        final TextView name = findViewById(R.id.arkui_about_model);
+        name.setText(DeviceNamePreferenceController.getDeviceName(getContext()));
     }
 
     private void bindCard(int viewId, String key) {
