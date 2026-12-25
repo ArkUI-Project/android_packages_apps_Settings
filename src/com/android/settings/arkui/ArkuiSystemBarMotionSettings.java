@@ -62,7 +62,8 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
     private void refresh() {
         var resolver = requireContext().getContentResolver();
         boolean gestures = SystemBarFollowSettings.isGestureNavigation(requireContext());
-        boolean enabled = Settings.System.getInt(resolver, NAVIGATION_FOLLOW, 1) != 0;
+        boolean enabled = Settings.System.getInt(resolver, NAVIGATION_FOLLOW,
+                SystemBarFollowSettings.DEFAULT_NAVIGATION_BAR_FOLLOW) != 0;
         TwoStatePreference toggle = findPreference(NAVIGATION_FOLLOW);
         toggle.setChecked(enabled);
         toggle.setEnabled(gestures);
