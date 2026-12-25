@@ -52,6 +52,7 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.internal.util.ArrayUtils;
 import com.android.settings.Settings.WifiSettingsActivity;
@@ -179,6 +180,7 @@ public class SettingsActivity extends SettingsBaseActivity
     private static final int EXPRESSIVE_BACK_ICON =
             com.android.settingslib.collapsingtoolbar.R.drawable.settingslib_expressive_icon_back;
 
+    private Fragment mInitialPageToExpand;
     private String mFragmentClass;
     private String mHighlightMenuKey;
 
@@ -651,6 +653,23 @@ public class SettingsActivity extends SettingsBaseActivity
     }
 
     @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        final Fragment page = mInitialPageToExpand;
+        mInitialPageToExpand = null;
+        if (page == null || page.getView() == null) {
+            return;
+        }
+        final RecyclerView list = page instanceof PreferenceFragmentCompat
+                ? ((PreferenceFragmentCompat) page).getListView() : null;
+        if (list != null) {
+            list.stopScroll();
+            list.scrollToPosition(0);
+        }
+        mAppBarLayout.setExpanded(true, false);
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
         unregisterReceiver(mBatteryInfoReceiver);
@@ -743,6 +762,12 @@ public class SettingsActivity extends SettingsBaseActivity
         Fragment f = Utils.getTargetFragment(this, fragmentName, args);
         if (f == null) {
             return;
+        }
+        if (mAppBarLayout != null && !WizardManagerHelper.isAnySetupWizard(getIntent())
+                && TextUtils.isEmpty(getIntent().getStringExtra(EXTRA_FRAGMENT_ARG_KEY))
+                && (args == null || TextUtils.isEmpty(args.getString(EXTRA_FRAGMENT_ARG_KEY)))) {
+            mInitialPageToExpand = f;
+            mAppBarLayout.setExpanded(true, false);
         }
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.main_content, f);
