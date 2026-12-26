@@ -3,7 +3,7 @@
 <resources>
     <string name="arkui_system_bar_motion_title">系统栏跟随</string>
     <string name="arkui_system_bar_motion_summary">小白条跟随动画与渐隐</string>
-    <string name="arkui_system_bar_motion_intro">小白条仅在这些动画中出现，动画结束后缓缓隐藏。</string>
+    <string name="arkui_system_bar_motion_intro">小白条在打开、关闭或切换应用的动画中出现，动画结束后缓缓隐藏。</string>
     <string name="arkui_navigation_bar_follow_title">小白条跟随</string>
     <string name="arkui_navigation_bar_follow_summary">仅在应用动画中显示，结束后渐隐，不占屏幕空间。上滑与返回手势仍可使用。</string>
     <string name="arkui_navigation_bar_follow_requires_gestures">使用手势导航时可开启</string>
