@@ -19,12 +19,16 @@ package com.android.settings.spa.app.appinfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.FeatureFlags as PmFeatureFlags
 import android.content.pm.FeatureFlagsImpl as PmFeatureFlagsImpl
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.android.settings.R
 import com.android.settingslib.applications.AppUtils
 import com.android.settingslib.spa.widget.button.ActionButton
 import com.android.settingslib.spa.widget.button.ActionButtons
+import com.android.settingslib.spaprivileged.model.app.hasFlag
 import kotlinx.coroutines.flow.MutableStateFlow
 
 @Composable
@@ -74,10 +78,11 @@ private class AppButtonsPresenter(
     @Composable
     private fun getActionButtons(app: ApplicationInfo): List<ActionButton> = listOfNotNull(
         if (isArchivingEnabled(featureFlags)) {
-            if (app.isArchived) {
-                appRestoreButton.getActionButton(app)
-            } else {
-                appArchiveButton.getActionButton(app)
+            when {
+                app.isArchived -> appRestoreButton.getActionButton(app)
+                app.isSystemApp && app.hasFlag(ApplicationInfo.FLAG_INSTALLED) ->
+                    systemAppStorageButton(app)
+                else -> appArchiveButton.getActionButton(app)
             }
         } else {
             appLaunchButton.getActionButton(app)
@@ -88,4 +93,16 @@ private class AppButtonsPresenter(
         appClearButton.getActionButton(app),
         appForceStopButton.getActionButton(app),
     )
+
+    private fun systemAppStorageButton(app: ApplicationInfo): ActionButton {
+        val context = packageInfoPresenter.context
+        return ActionButton(
+            text = context.getString(R.string.clear_user_data_text),
+            imageVector = Icons.Outlined.Delete,
+            enabled = app.manageSpaceActivityName != null ||
+                app.hasFlag(ApplicationInfo.FLAG_ALLOW_CLEAR_USER_DATA),
+        ) {
+            startStorageSettingsActivity(context, app)
+        }
+    }
 }

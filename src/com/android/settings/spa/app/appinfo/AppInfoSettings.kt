@@ -18,16 +18,32 @@ package com.android.settings.spa.app.appinfo
 
 import android.app.settings.SettingsEnums
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.FeatureFlags as PmFeatureFlags
 import android.content.pm.FeatureFlagsImpl as PmFeatureFlagsImpl
 import android.os.Bundle
 import android.os.UserHandle
+import android.text.BidiFormatter
 import android.util.FeatureFlagUtils
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
@@ -47,8 +63,10 @@ import com.android.settings.spa.app.specialaccess.UsageDataAppListProvider
 import com.android.settings.spa.app.specialaccess.WriteSystemPreferencesAppListProvider
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
+import com.android.settingslib.spa.framework.compose.rememberDrawablePainter
 import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.ui.Category
+import com.android.settingslib.spaprivileged.model.app.rememberAppRepository
 import com.android.settingslib.spaprivileged.model.app.toRoute
 import com.android.settingslib.spaprivileged.template.app.AppInfoProvider
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -136,9 +154,11 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
         val packageInfo = packageInfoState.value ?: return@RegularScaffold
         val app = packageInfo.applicationInfo ?: return@RegularScaffold
         val appInfoProvider = remember(packageInfo) { AppInfoProvider(packageInfo) }
-        val isHibernationSwitchEnabledStateFlow = MutableStateFlow(false)
+        val isHibernationSwitchEnabledStateFlow = remember(app.packageName, app.uid) {
+            MutableStateFlow(false)
+        }
 
-        appInfoProvider.AppInfo()
+        AppInfoHeader(packageInfo, app)
 
         AppButtons(packageInfoPresenter, isHibernationSwitchEnabledStateFlow)
 
@@ -181,6 +201,49 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             AppInstallerInfoPreference(app)
         }
         appInfoProvider.FooterAppVersion()
+    }
+}
+
+@Composable
+private fun AppInfoHeader(packageInfo: PackageInfo, app: ApplicationInfo) {
+    val appRepository = rememberAppRepository()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 26.dp, vertical = 12.dp)
+            .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Image(
+            painter = rememberDrawablePainter(appRepository.produceIcon(app).value),
+            contentDescription = appRepository.produceIconContentDescription(app).value,
+            modifier = Modifier.size(80.dp),
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = appRepository.produceLabel(app).value,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Medium,
+            )
+            packageInfo.versionName?.takeIf { it.isNotBlank() }?.let { version ->
+                Text(
+                    text = stringResource(
+                        R.string.version_text,
+                        BidiFormatter.getInstance().unicodeWrap(version),
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (app.isInstantApp) {
+                Text(
+                    text = stringResource(R.string.install_type_instant),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 

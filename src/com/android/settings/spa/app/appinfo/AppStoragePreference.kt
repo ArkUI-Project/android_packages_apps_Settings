@@ -62,7 +62,7 @@ private fun getSummary(context: Context, app: ApplicationInfo): () -> String {
     }
 }
 
-private fun startStorageSettingsActivity(context: Context, app: ApplicationInfo) {
+internal fun startStorageSettingsActivity(context: Context, app: ApplicationInfo) {
     AppInfoDashboardFragment.startAppInfoFragment(
         AppStorageSettings::class.java,
         app,
