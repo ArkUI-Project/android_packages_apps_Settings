@@ -3,9 +3,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/arkui_desktop_icons_title">
 
-    <Preference android:key="icon_status"
-        android:title="@string/arkui_desktop_loading" />
-
     <com.android.settings.arkui.ArkuiIconPreviewPreference
         android:key="icon_preview"
         android:title="@string/arkui_desktop_icon_preview"

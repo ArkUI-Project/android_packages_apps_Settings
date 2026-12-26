@@ -106,6 +106,8 @@
     <string name="arkui_motion_stack_spacing_summary">后方卡片露出的总宽度占卡片宽度的比例</string>
     <string name="arkui_motion_stack_scale_step">每层卡片缩小幅度</string>
     <string name="arkui_motion_stack_scale_step_summary" formatted="false">每向后一层缩小的比例，25‰ 即 2.5%</string>
+    <string name="arkui_desktop_disable_animation_blur">关闭动画模糊</string>
+    <string name="arkui_desktop_disable_animation_blur_summary">关闭应用启动、返回、堆叠后台和文件夹展开时的模糊效果，以提升动画流畅度</string>
     <string name="arkui_desktop_advanced_title">高级设置</string>
     <string name="arkui_desktop_advanced_summary">动画时长、曲线、弹簧、模糊与卡片间距</string>
     <string name="arkui_motion_reset">恢复动画默认参数</string>

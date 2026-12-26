@@ -56,10 +56,6 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
             return false;
         });
         bindSliders(getPreferenceScreen());
-        findPreference("motion_status").setOnPreferenceClickListener(preference -> {
-            request("get_preferences", null, 0);
-            return true;
-        });
         findPreference("motion_reset").setOnPreferenceClickListener(preference -> {
             request("reset_animation_preferences", null, 0);
             return true;
@@ -123,10 +119,6 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
         final int generation = ++mGeneration;
         final ContentResolver resolver = requireContext().getContentResolver();
         setControlsEnabled(false);
-        Preference status = findPreference("motion_status");
-        status.setTitle(R.string.arkui_desktop_loading);
-        status.setEnabled(false);
-        status.setVisible(!mLoaded);
         ThreadUtils.postOnBackgroundThread(() -> {
             Bundle response = null;
             try {
@@ -142,13 +134,10 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
                     return;
                 }
                 if (motion == null || motion.isEmpty()) {
-                    status.setTitle(R.string.arkui_desktop_unavailable);
-                    status.setEnabled(true);
-                    status.setVisible(true);
-                    if (!"get_preferences".equals(method)) {
-                        Toast.makeText(getContext(), R.string.arkui_desktop_save_error,
-                                Toast.LENGTH_SHORT).show();
-                    }
+                    Toast.makeText(getContext(),
+                            "get_preferences".equals(method) ? R.string.arkui_desktop_unavailable
+                                    : R.string.arkui_desktop_save_error,
+                            Toast.LENGTH_SHORT).show();
                     return;
                 }
                 final Bundle styleSpec = motion.getBundle("pref_motion_style");
@@ -182,7 +171,6 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
                 mLoaded = true;
                 setControlsVisible(!mIosStyle);
                 findPreference("motion_reset").setVisible(!mIosStyle);
-                status.setVisible(false);
                 setControlsEnabled(true);
                 if ("reset_animation_preferences".equals(method)) {
                     Toast.makeText(getContext(), R.string.arkui_motion_saved,
@@ -202,7 +190,6 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
                 @Override
                 public java.util.List<String> getNonIndexableKeys(Context context) {
                     java.util.List<String> keys = super.getNonIndexableKeys(context);
-                    keys.add("motion_status");
                     keys.add("motion_reset");
                     return keys;
                 }

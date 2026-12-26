@@ -5,9 +5,6 @@
     android:key="arkui_desktop_settings"
     android:title="@string/arkui_desktop_title">
 
-    <Preference android:key="desktop_status"
-        android:title="@string/arkui_desktop_loading" />
-
     <com.android.settings.arkui.ArkuiDesktopModePreference
         android:key="pref_standard_desktop"
         android:title="@string/arkui_desktop_mode"
@@ -95,6 +92,10 @@
         <SwitchPreferenceCompat android:key="pref_stacked_recents"
             android:title="@string/arkui_desktop_stacked_recents"
             android:summary="@string/arkui_desktop_stacked_recents_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat android:key="pref_disable_animation_blur"
+            android:title="@string/arkui_desktop_disable_animation_blur"
+            android:summary="@string/arkui_desktop_disable_animation_blur_summary"
             android:persistent="false" />
     </PreferenceCategory>
     <com.android.settingslib.widget.UntitledPreferenceCategory

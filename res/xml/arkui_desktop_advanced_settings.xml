@@ -3,7 +3,6 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/arkui_desktop_advanced_title">
-    <Preference android:key="motion_status" android:title="@string/arkui_desktop_loading" />
     <ListPreference android:key="pref_motion_style"
         android:title="@string/arkui_motion_style"
         android:entries="@array/arkui_motion_styles"

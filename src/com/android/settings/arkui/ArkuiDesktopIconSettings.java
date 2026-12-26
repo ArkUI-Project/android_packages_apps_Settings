@@ -103,10 +103,6 @@ public class ArkuiDesktopIconSettings extends DashboardFragment
         mSize.setOnPreferenceChangeListener(this);
         mShape.setOnPreferenceChangeListener(this);
         mLabels.setOnPreferenceChangeListener(this);
-        findPreference("icon_status").setOnPreferenceClickListener(preference -> {
-            loadPreferences();
-            return true;
-        });
         findPreference("icon_reset").setOnPreferenceClickListener(preference -> {
             mSizeValue = mDefaultSize;
             mShapeValue = mDefaultShape;
@@ -181,10 +177,6 @@ public class ArkuiDesktopIconSettings extends DashboardFragment
     private void loadPreferences() {
         final int generation = ++mGeneration;
         final Context context = requireContext().getApplicationContext();
-        final Preference status = findPreference("icon_status");
-        status.setTitle(R.string.arkui_desktop_loading);
-        status.setEnabled(false);
-        status.setVisible(!mLoaded);
         IO.execute(() -> {
             Bundle response = null;
             try {
@@ -200,15 +192,13 @@ public class ArkuiDesktopIconSettings extends DashboardFragment
                 if (!bindPreferences(result)) {
                     mLoaded = false;
                     setControlsEnabled(false);
-                    status.setTitle(R.string.arkui_desktop_unavailable);
-                    status.setEnabled(true);
-                    status.setVisible(true);
+                    Toast.makeText(requireContext(), R.string.arkui_desktop_unavailable,
+                            Toast.LENGTH_SHORT).show();
                     return;
                 }
                 mPreview.setIcons(icons);
                 updatePreview();
                 mLoaded = true;
-                status.setVisible(false);
                 setControlsEnabled(true);
             });
         });
@@ -285,7 +275,6 @@ public class ArkuiDesktopIconSettings extends DashboardFragment
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
-                    keys.add("icon_status");
                     keys.add("icon_preview");
                     keys.add("icon_reset");
                     return keys;

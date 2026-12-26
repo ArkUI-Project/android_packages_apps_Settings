@@ -50,6 +50,7 @@
     <string name="arkui_compatibility_summary">Screenshot restrictions, APK signatures and app downgrades</string>
     <string name="arkui_capture_category">Screen capture</string>
     <string name="arkui_install_category">App installation</string>
+    <string name="arkui_environment_category">System traces</string>
     <string name="arkui_ignore_secure_title">Ignore secure screenshot flag</string>
     <string name="arkui_ignore_secure_summary">Ignore app window FLAG_SECURE for screenshots and recordings. Device policy and sensitive content protection still apply. Protected DRM video may remain black.</string>
     <string name="arkui_block_capture_detection_title">Block screenshot detection</string>
@@ -60,7 +61,9 @@
     <string name="arkui_disable_apk_signature_summary">Allow APKs whose signed contents have changed to be installed. APKs must still contain readable signing certificates. Independent of cross-signature installation; applies to all users. APEX and incremental installs keep normal verification.</string>
     <string name="arkui_downgrade_title">Allow app downgrades</string>
     <string name="arkui_downgrade_summary">Install an older version of an ordinary app without uninstalling it. Applies to all users. Older versions may not understand data created by newer versions.</string>
-    <string name="arkui_compatibility_owner_note">Only the device owner user can change installation compatibility, because installed APKs are shared across users.</string>
+    <string name="arkui_hide_lineage_title">Hide LineageOS traces</string>
+    <string name="arkui_hide_lineage_summary">Hide LineageOS system properties, build markers, system features, shared libraries, services, and internal packages from ordinary third-party apps. Applies to all users; already-running apps may need a restart to fully apply.</string>
+    <string name="arkui_compatibility_owner_note">Only the device owner user can change global compatibility options that apply across all users.</string>
     <string name="arkui_compatibility_note">All options are off by default and take effect without a restart. Ignoring capture restrictions can expose private screen content; allowing another signing key lets a replacement app read the previous app data. Disabling APK verification allows modified packages to be installed. Enable an option only when you need it.</string>
     <string name="arkui_icon_clock">Clock</string>
     <string name="arkui_icon_wifi">Wi-Fi</string>

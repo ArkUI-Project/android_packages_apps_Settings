@@ -52,6 +52,7 @@ public class ArkuiDesktopSettings extends DashboardFragment
             "pref_allapps_themed_icons", "pref_drawer_show_labels", "pref_sleep_gesture",
             "pref_landscape_app_animation",
             "pref_stacked_recents",
+            "pref_disable_animation_blur",
     };
     private static final String[] OPTIONAL_PREFERENCES = {
             "pref_allowRotation", "pref_enable_minus_one", "pref_icon_badging", "pref_suggestions",
@@ -110,10 +111,6 @@ public class ArkuiDesktopSettings extends DashboardFragment
             findPreference(key).setOnPreferenceChangeListener(this);
         }
         findPreference(SWIPE_UP).setOnPreferenceChangeListener(this);
-        findPreference("desktop_status").setOnPreferenceClickListener(preference -> {
-            requestPreferences(null, false);
-            return true;
-        });
         setLauncherPreferencesEnabled(false);
     }
 
@@ -174,10 +171,6 @@ public class ArkuiDesktopSettings extends DashboardFragment
         final int generation = ++mGeneration;
         final ContentResolver resolver = mResolver;
         setLauncherPreferencesEnabled(false);
-        final Preference status = findPreference("desktop_status");
-        status.setTitle(R.string.arkui_desktop_loading);
-        status.setEnabled(false);
-        status.setVisible(!mLoaded);
         ThreadUtils.postOnBackgroundThread(() -> {
             Bundle response = null;
             try {
@@ -202,12 +195,10 @@ public class ArkuiDesktopSettings extends DashboardFragment
                 final Bundle values = result == null ? null : result.getBundle("values");
                 final Bundle available = result == null ? null : result.getBundle("available");
                 if (values == null || available == null) {
-                    status.setTitle(R.string.arkui_desktop_unavailable);
-                    status.setEnabled(true);
-                    status.setVisible(true);
-                    if (key != null) {
-                        showSaveError();
-                    }
+                    Toast.makeText(requireContext(),
+                            key != null ? R.string.arkui_desktop_save_error
+                                    : R.string.arkui_desktop_unavailable,
+                            Toast.LENGTH_SHORT).show();
                     return;
                 }
                 for (String switchKey : LAUNCHER_SWITCHES) {
@@ -235,7 +226,6 @@ public class ArkuiDesktopSettings extends DashboardFragment
                 findPreference("desktop_drawer").setVisible(!standard);
                 findPreference("pref_add_icon_to_home").setVisible(!standard);
                 mLoaded = true;
-                status.setVisible(false);
                 setLauncherPreferencesEnabled(true);
                 refreshSystemPreferences();
             });
@@ -251,6 +241,7 @@ public class ArkuiDesktopSettings extends DashboardFragment
         findPreference("pref_sleep_gesture").setEnabled(enabled);
         findPreference("pref_landscape_app_animation").setEnabled(enabled);
         findPreference("pref_stacked_recents").setEnabled(enabled);
+        findPreference("pref_disable_animation_blur").setEnabled(enabled);
     }
 
     private void refreshSystemPreferences() {
@@ -302,7 +293,6 @@ public class ArkuiDesktopSettings extends DashboardFragment
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     final List<String> keys = super.getNonIndexableKeys(context);
-                    keys.add("desktop_status");
                     if (!ArkuiSmallWindowSettings.isAvailable(context)) {
                         keys.add(SWIPE_UP);
                     }

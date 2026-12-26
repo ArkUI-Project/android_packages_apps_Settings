@@ -111,6 +111,8 @@
     <string name="arkui_motion_stack_spacing_summary">Maximum exposed width of rear cards as a percentage of card width</string>
     <string name="arkui_motion_stack_scale_step">Card scale step</string>
     <string name="arkui_motion_stack_scale_step_summary" formatted="false">Scale reduction per layer; 25‰ equals 2.5%</string>
+    <string name="arkui_desktop_disable_animation_blur">Disable animation blur</string>
+    <string name="arkui_desktop_disable_animation_blur_summary">Turn off blur during app launch, home return, stacked recents, and folder focus transitions for smoother motion</string>
     <string name="arkui_desktop_advanced_title">Advanced settings</string>
     <string name="arkui_desktop_advanced_summary">Animation timing, curves, springs, blur and card spacing</string>
     <string name="arkui_motion_reset">Restore animation defaults</string>
