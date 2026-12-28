@@ -19,6 +19,7 @@ package com.android.settings.biometrics.face;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.graphics.Matrix;
+import android.graphics.Outline;
 import android.graphics.SurfaceTexture;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
@@ -36,6 +37,7 @@ import android.util.TypedValue;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.widget.ImageView;
 
 import com.android.settings.R;
@@ -75,6 +77,9 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     // Texture used for showing the camera preview
     private FaceSquareTextureView mTextureView;
 
+    // Surface that the HAL draws on, see config_face_enroll_hal_preview
+    private Surface mHalPreviewSurface;
+
     // Listener sent to the animation drawable
     private final ParticleCollection.Listener mAnimationListener
             = new ParticleCollection.Listener() {
@@ -90,7 +95,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         @Override
         public void onSurfaceTextureAvailable(
                 SurfaceTexture surfaceTexture, int width, int height) {
-            openCamera(width, height);
+            startPreview(width, height);
         }
 
         @Override
@@ -189,6 +194,15 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         super.onCreate(savedInstanceState);
         mTextureView = getActivity().findViewById(R.id.texture_view);
         mCircleView = getActivity().findViewById(R.id.circle_view);
+        // Round preview on the page itself instead of a coloured square with a hole.
+        mTextureView.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                final int inset = FaceEnrollAnimationDrawable.BORDER_BOUNDS;
+                outline.setOval(inset, inset, view.getWidth() - inset, view.getHeight() - inset);
+            }
+        });
+        mTextureView.setClipToOutline(true);
 
         // Must disable hardware acceleration for this view, otherwise transparency breaks
         mCircleView.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
@@ -208,7 +222,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         // a camera and start preview from here (otherwise, we wait until the surface is ready in
         // the SurfaceTextureListener).
         if (mTextureView.isAvailable()) {
-            openCamera(mTextureView.getWidth(), mTextureView.getHeight());
+            startPreview(mTextureView.getWidth(), mTextureView.getHeight());
         } else {
             mTextureView.setSurfaceTextureListener(mSurfaceTextureListener);
         }
@@ -218,6 +232,15 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     public void onPause() {
         super.onPause();
         closeCamera();
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (mHalPreviewSurface != null) {
+            mHalPreviewSurface.release();
+            mHalPreviewSurface = null;
+        }
     }
 
     @Override
@@ -264,6 +287,22 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         } catch (CameraAccessException e) {
             Log.e(TAG, "Unable to access camera", e);
         }
+    }
+
+    private void startPreview(int width, int height) {
+        if (!getResources().getBoolean(R.bool.config_face_enroll_hal_preview)) {
+            openCamera(width, height);
+            return;
+        }
+        // The HAL owns the camera and only needs somewhere to draw.
+        setUpCameraOutputs();
+        final SurfaceTexture texture = mTextureView.getSurfaceTexture();
+        texture.setDefaultBufferSize(mPreviewSize.getWidth(), mPreviewSize.getHeight());
+        configureTransform(width, height);
+        if (mHalPreviewSurface == null) {
+            mHalPreviewSurface = new Surface(texture);
+        }
+        ((FaceEnrollEnrolling) getActivity()).onPreviewSurfaceReady(mHalPreviewSurface);
     }
 
     /**
@@ -327,7 +366,10 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         // Apply the transformation/scale
         final Matrix transform = new Matrix();
         mTextureView.getTransform(transform);
-        transform.setScale(scaleX * scale.getFloat(), scaleY * scale.getFloat());
+        // Scale around the middle: the face service expects the face in the middle of the image,
+        // so the middle of the circle has to be the middle of the image, not its upper part.
+        transform.setScale(scaleX * scale.getFloat(), scaleY * scale.getFloat(),
+                viewWidth / 2f, viewHeight / 2f);
         transform.postTranslate(tx.getFloat(), ty.getFloat());
         mTextureView.setTransform(transform);
     }

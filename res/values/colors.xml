@@ -296,4 +296,8 @@
 
     <color name="gm_grey_900">#202124</color>
 
+
+    <!-- The palette's tertiary container is equally bright at night, so the card has its own pair. -->
+    <color name="arkui_home_android_card">@android:color/system_tertiary_container_light</color>
+    <color name="arkui_home_on_android_card">@android:color/system_on_tertiary_container_light</color>
 </resources>

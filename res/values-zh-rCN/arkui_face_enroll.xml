@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ArkUI-Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- AOSP leaves these texts of the face enrollment empty for each vendor to fill in. -->
+<resources>
+    <string name="arkui_face_enroll_info_title">注意事项</string>
+    <string name="arkui_face_enroll_info_glasses">录入时请摘下墨镜和口罩，普通眼镜可以佩戴。</string>
+    <string name="arkui_face_enroll_info_looking">看向手机时，即使您无意解锁，手机也可能会解锁。他人将手机举到您面前，也可能解锁手机。</string>
+    <string name="arkui_face_enroll_info_gaze">需要睁开双眼才能解锁手机。您可以在“人脸解锁”设置中更改此选项。</string>
+    <string name="arkui_face_enroll_info_less_secure">人脸解锁的安全性低于高强度密码或 PIN 码。长相与您非常相似的人（例如双胞胎或兄弟姐妹）可能会解锁您的手机。</string>
+    <string name="arkui_face_enroll_how_title">工作原理</string>
+    <string name="arkui_face_enroll_how_message">前置摄像头会拍摄您的面部并生成人脸模型，用来确认是您本人。人脸模型经过加密，保存在这部手机的安全区域内，应用无法读取。</string>
+    <string name="arkui_face_enroll_control_title">由您掌控</string>
+    <string name="arkui_face_enroll_control_message">您可以随时在“设置”中删除人脸模型或关闭人脸解锁。在您删除之前，人脸模型会一直保存在这部手机上。</string>
+    <string name="arkui_face_enroll_consent_glasses">录入时需要摘下墨镜和口罩，普通眼镜可以佩戴。</string>
+    <string name="arkui_face_enroll_consent_looking">孩子看向手机时，即使无意解锁，手机也可能会解锁。他人将手机举到孩子面前，也可能解锁手机。</string>
+    <string name="arkui_face_enroll_consent_gaze">孩子需要睁开双眼才能解锁手机。此选项可以在“人脸解锁”设置中更改。</string>
+    <string name="arkui_face_enroll_consent_less_secure">人脸解锁的安全性低于高强度密码或 PIN 码。长相与孩子非常相似的人（例如双胞胎或兄弟姐妹）可能会解锁手机。</string>
+    <string name="arkui_face_enroll_consent_how_message">前置摄像头会拍摄孩子的面部并生成人脸模型，用来确认是孩子本人。人脸模型经过加密，保存在这部手机的安全区域内，应用无法读取。</string>
+    <string name="arkui_face_enroll_consent_control_title">由您和孩子掌控</string>
+    <string name="arkui_face_enroll_consent_control_message">您或孩子可以随时在“设置”中删除人脸模型或关闭人脸解锁。在删除之前，人脸模型会一直保存在这部手机上。</string>
+    <string name="arkui_face_enroll_accessibility_expanded">如果您的视力或头部活动受限，请开启此选项。开启后，录入时对动作的要求会降低。</string>
+    <string name="arkui_face_enroll_education_message">将手机举到与眼睛齐平的位置，距离约 30 厘米，让脸部位于屏幕上方的圆圈内。请在光线均匀的地方录入。</string>
+    <string name="arkui_face_enroll_education_message_accessibility">将手机举到与眼睛齐平的位置，距离约 30 厘米。录入过程中会朗读调整位置的提示。</string>
+    <string name="arkui_face_enroll_settings_gaze">需要睁开眼睛</string>
+    <string name="arkui_face_enroll_settings_gaze_details">解锁手机时必须睁开双眼</string>
+</resources>

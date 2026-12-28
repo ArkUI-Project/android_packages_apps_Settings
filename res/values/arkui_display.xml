@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_display_motion_group">Motion</string>
+    <string name="arkui_refresh_rate_title">Screen refresh rate</string>
+    <string name="arkui_refresh_rate_keywords">refresh rate, 120Hz, 90Hz, 60Hz, smooth, high refresh rate</string>
+    <string name="arkui_refresh_rate_adaptive">Adaptive, up to %1$d Hz (recommended)</string>
+    <string name="arkui_refresh_rate_always">Always %1$d Hz</string>
+    <string name="arkui_refresh_rate_limit">Up to %1$d Hz</string>
+    <string name="arkui_refresh_rate_limit_saving">Up to %1$d Hz (saves power)</string>
+    <string name="arkui_refresh_rate_battery_saver">%1$s\nLimited while Battery Saver is on</string>
+    <string name="arkui_show_refresh_rate_title">Show current refresh rate</string>
+    <string name="arkui_show_refresh_rate_summary">Live rate in a corner of the screen, off after a restart</string>
+    <string name="arkui_animation_speed_title">Animation speed</string>
+    <string name="arkui_animation_speed_fast">Fast</string>
+    <string name="arkui_animation_speed_standard">Standard</string>
+    <string name="arkui_animation_speed_relaxed">Relaxed</string>
+    <string name="arkui_animation_speed_off">Off, animations are removed in Accessibility</string>
+    <string name="arkui_animation_speed_custom">Custom, %1$.2f×</string>
+    <string name="arkui_glass_style_title">Glass style</string>
+    <string name="arkui_glass_style_clear">Clear</string>
+    <string name="arkui_glass_style_standard">Standard</string>
+    <string name="arkui_glass_style_frosted">Frosted</string>
+    <string name="arkui_glass_style_unavailable">Turn on advanced material first</string>
+    <string name="arkui_color_mode_title">Color mode</string>
+    <string name="arkui_adaptive_tone_title">Adaptive white balance</string>
+    <string name="arkui_adaptive_tone_summary">Matches the white of the screen to the light around you</string>
+
+    <string-array name="arkui_animation_speed_entries">
+        <item>@string/arkui_animation_speed_fast</item>
+        <item>@string/arkui_animation_speed_standard</item>
+        <item>@string/arkui_animation_speed_relaxed</item>
+    </string-array>
+    <!-- Lengths of the animations relative to the standard ones. -->
+    <string-array name="arkui_animation_speed_values" translatable="false">
+        <item>0.7</item>
+        <item>1.0</item>
+        <item>1.3</item>
+    </string-array>
+    <string-array name="arkui_glass_style_entries">
+        <item>@string/arkui_glass_style_clear</item>
+        <item>@string/arkui_glass_style_standard</item>
+        <item>@string/arkui_glass_style_frosted</item>
+    </string-array>
+    <!-- Values of the global setting arkui_advanced_material_style. -->
+    <string-array name="arkui_glass_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <!-- Pictures at the top of a page, same as the cards below them. -->
+    <dimen name="arkui_preview_corner_radius">28dp</dimen>
+</resources>

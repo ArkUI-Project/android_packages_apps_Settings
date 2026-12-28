@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_display_motion_group">流暢度</string>
+    <string name="arkui_refresh_rate_title">螢幕更新率</string>
+    <string name="arkui_refresh_rate_keywords">更新率, 高更新率, 120Hz, 90Hz, 60Hz, 流暢, 幀率</string>
+    <string name="arkui_refresh_rate_adaptive">智慧，最高 %1$d Hz（建議）</string>
+    <string name="arkui_refresh_rate_always">始終 %1$d Hz</string>
+    <string name="arkui_refresh_rate_limit">最高 %1$d Hz</string>
+    <string name="arkui_refresh_rate_limit_saving">最高 %1$d Hz（省電）</string>
+    <string name="arkui_refresh_rate_battery_saver">%1$s\n省電模式開啟時會降低更新率</string>
+    <string name="arkui_show_refresh_rate_title">顯示目前更新率</string>
+    <string name="arkui_show_refresh_rate_summary">在螢幕角落即時顯示，重新啟動後關閉</string>
+    <string name="arkui_animation_speed_title">動畫速度</string>
+    <string name="arkui_animation_speed_fast">快速</string>
+    <string name="arkui_animation_speed_standard">標準</string>
+    <string name="arkui_animation_speed_relaxed">舒緩</string>
+    <string name="arkui_animation_speed_off">已關閉，無障礙中開啟了「移除動畫」</string>
+    <string name="arkui_animation_speed_custom">自訂，%1$.2f 倍時長</string>
+    <string name="arkui_glass_style_title">玻璃質感</string>
+    <string name="arkui_glass_style_clear">通透</string>
+    <string name="arkui_glass_style_standard">標準</string>
+    <string name="arkui_glass_style_frosted">磨砂</string>
+    <string name="arkui_glass_style_unavailable">需先開啟進階材質</string>
+    <string name="arkui_color_mode_title">色彩模式</string>
+    <string name="arkui_adaptive_tone_title">自適應白平衡</string>
+    <string name="arkui_adaptive_tone_summary">根據環境光的冷暖調整螢幕白色</string>
+</resources>

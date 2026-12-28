@@ -20,7 +20,9 @@ import android.app.Activity;
 import android.app.settings.SettingsEnums;
 import android.content.Intent;
 import android.hardware.face.FaceManager;
+import android.view.Surface;
 
+import com.android.settings.R;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 
 import java.util.Arrays;
@@ -36,6 +38,11 @@ public class FaceEnrollSidecar extends BiometricEnrollSidecar {
 
     private Intent mIntent;
 
+    // Set when the face HAL draws the camera preview: enrollment then starts with its surface.
+    private boolean mHalPreview;
+    private boolean mWaitingForPreview;
+    private Surface mPreviewSurface;
+
     public FaceEnrollSidecar(int[] disabledFeatures, Intent intent) {
         mDisabledFeatures = Arrays.copyOf(disabledFeatures, disabledFeatures.length);
         mIntent = intent;
@@ -45,13 +52,34 @@ public class FaceEnrollSidecar extends BiometricEnrollSidecar {
     public void onAttach(Activity activity) {
         super.onAttach(activity);
         mFaceUpdater = new FaceUpdater(activity);
+        mHalPreview = activity.getResources().getBoolean(R.bool.config_face_enroll_hal_preview);
     }
 
     @Override
     public void startEnrollment() {
         super.startEnrollment();
-        mFaceUpdater.enroll(mUserId, mToken, mEnrollmentCancel,
-                mEnrollmentCallback, mDisabledFeatures, mIntent);
+        if (!mHalPreview) {
+            mFaceUpdater.enroll(mUserId, mToken, mEnrollmentCancel,
+                    mEnrollmentCallback, mDisabledFeatures, mIntent);
+        } else if (mPreviewSurface == null) {
+            mWaitingForPreview = true;
+        } else {
+            enrollWithPreview();
+        }
+    }
+
+    /** Hands over the surface that the face HAL draws the camera preview on. */
+    void setPreviewSurface(Surface surface) {
+        mPreviewSurface = surface;
+        if (mWaitingForPreview && surface != null) {
+            enrollWithPreview();
+        }
+    }
+
+    private void enrollWithPreview() {
+        mWaitingForPreview = false;
+        mFaceUpdater.enroll(mUserId, mToken, mEnrollmentCancel, mEnrollmentCallback,
+                mDisabledFeatures, mPreviewSurface, false /* debugConsent */, mIntent);
     }
 
     private FaceManager.EnrollmentCallback mEnrollmentCallback

@@ -102,9 +102,9 @@ public class FaceSettingsAttentionPreferenceController extends FaceSettingsPrefe
                     R.string.private_space_face_settings_require_attention_details));
         } else if (mGazeEnabled) {
             preference.setTitle(mContext.getString(
-                    R.string.security_settings_face_settings_gaze));
+                    R.string.arkui_face_enroll_settings_gaze));
             preference.setSummary(mContext.getString(
-                    R.string.security_settings_face_settings_gaze_details));
+                    R.string.arkui_face_enroll_settings_gaze_details));
         }
     }
 

@@ -40,15 +40,15 @@ public class FaceEnrollParentalConsent extends FaceEnrollIntroduction {
     public static final int[] CONSENT_STRING_RESOURCES = new int[] {
             R.string.security_settings_face_enroll_consent_introduction_title,
             R.string.security_settings_face_enroll_introduction_consent_message,
-            R.string.security_settings_face_enroll_introduction_info_consent_glasses,
-            R.string.security_settings_face_enroll_introduction_info_consent_looking,
-            R.string.security_settings_face_enroll_introduction_info_consent_gaze,
-            R.string.security_settings_face_enroll_introduction_how_consent_message,
-            R.string.security_settings_face_enroll_introduction_control_consent_title,
-            R.string.security_settings_face_enroll_introduction_control_consent_message,
+            R.string.arkui_face_enroll_consent_glasses,
+            R.string.arkui_face_enroll_consent_looking,
+            R.string.arkui_face_enroll_consent_gaze,
+            R.string.arkui_face_enroll_consent_how_message,
+            R.string.arkui_face_enroll_consent_control_title,
+            R.string.arkui_face_enroll_consent_control_message,
             R.string.security_settings_face_enroll_introduction_consent_message_0,
             R.string.security_settings_face_enroll_introduction_consent_message_0_class3,
-            R.string.security_settings_face_enroll_introduction_info_consent_less_secure
+            R.string.arkui_face_enroll_consent_less_secure
     };
 
     @Override
@@ -98,37 +98,37 @@ public class FaceEnrollParentalConsent extends FaceEnrollIntroduction {
     @Override
     @StringRes
     protected int getInfoMessageGlasses() {
-        return R.string.security_settings_face_enroll_introduction_info_consent_glasses;
+        return R.string.arkui_face_enroll_consent_glasses;
     }
 
     @Override
     @StringRes
     protected int getInfoMessageLooking() {
-        return R.string.security_settings_face_enroll_introduction_info_consent_looking;
+        return R.string.arkui_face_enroll_consent_looking;
     }
 
     @Override
     @StringRes
     protected int getInfoMessageRequireEyes() {
-        return R.string.security_settings_face_enroll_introduction_info_consent_gaze;
+        return R.string.arkui_face_enroll_consent_gaze;
     }
 
     @Override
     @StringRes
     protected int getHowMessage() {
-        return R.string.security_settings_face_enroll_introduction_how_consent_message;
+        return R.string.arkui_face_enroll_consent_how_message;
     }
 
     @Override
     @StringRes
     protected int getInControlTitle() {
-        return R.string.security_settings_face_enroll_introduction_control_consent_title;
+        return R.string.arkui_face_enroll_consent_control_title;
     }
 
     @Override
     @StringRes
     protected int getInControlMessage() {
-        return R.string.security_settings_face_enroll_introduction_control_consent_message;
+        return R.string.arkui_face_enroll_consent_control_message;
     }
 
     @Override
@@ -138,7 +138,7 @@ public class FaceEnrollParentalConsent extends FaceEnrollIntroduction {
 
     @Override
     protected int getLessSecureMessage() {
-        return R.string.security_settings_face_enroll_introduction_info_consent_less_secure;
+        return R.string.arkui_face_enroll_consent_less_secure;
     }
 
     @Override

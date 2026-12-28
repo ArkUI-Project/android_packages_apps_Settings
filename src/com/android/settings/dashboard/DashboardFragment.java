@@ -556,6 +556,11 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
         }
     }
 
+    /** Where a tile goes that names no category of its own. */
+    protected PreferenceGroup getGroupForUngroupedTile(PreferenceScreen screen) {
+        return screen;
+    }
+
     /**
      * Refresh preference items backed by DashboardCategory.
      */
@@ -613,7 +618,7 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
                         screen.addPreference(pref);
                     }
                 } else {
-                    screen.addPreference(pref);
+                    getGroupForUngroupedTile(screen).addPreference(pref);
                 }
                 registerDynamicDataObservers(observers);
                 mDashboardTilePrefKeys.put(key, observers);

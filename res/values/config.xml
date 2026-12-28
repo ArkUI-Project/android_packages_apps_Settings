@@ -335,6 +335,10 @@
      -->
     <integer name="config_face_enroll_supported_posture">0</integer>
 
+    <!-- Whether the face HAL opens the camera itself and draws the enrollment preview. Settings must
+         not open the camera then: with a single front camera it would take it away from the HAL. -->
+    <bool name="config_face_enroll_hal_preview">false</bool>
+
     <!-- Whether to show the "less secure" info section on the face enroll intro screen -->
     <bool name="config_face_intro_show_less_secure">false</bool>
 
