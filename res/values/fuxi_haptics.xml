@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="fuxi_haptics_title">Motor tuning</string>
+    <string name="fuxi_haptics_summary">Touch feel, keyboard strength and app feedback</string>
+    <string name="fuxi_haptics_enabled">Use tuned haptics</string>
+    <string name="fuxi_haptics_enabled_summary">Follows system vibration settings. Turn off to restore standard feedback mapping.</string>
+    <string name="fuxi_haptics_style">Haptic style</string>
+    <string name="fuxi_haptics_touch">Touch strength</string>
+    <string name="fuxi_haptics_keyboard">Keyboard strength</string>
+    <string name="fuxi_haptics_preview_touch">Preview switch feedback</string>
+    <string name="fuxi_haptics_preview_keyboard">Preview key press</string>
+    <string name="fuxi_haptics_apps">Adapt short app vibrations</string>
+    <string name="fuxi_haptics_apps_summary">Adjust single taps in supported apps. Calls, notifications and alarms keep their patterns.</string>
+    <string name="fuxi_haptics_reset">Restore tuning defaults</string>
+    <string-array name="fuxi_haptics_styles">
+        <item>Balanced</item>
+        <item>Crisp</item>
+        <item>Firm</item>
+    </string-array>
+    <string-array name="fuxi_haptics_style_ids" translatable="false"><item>0</item><item>1</item><item>2</item></string-array>
+</resources>

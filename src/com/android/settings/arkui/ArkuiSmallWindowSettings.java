@@ -56,7 +56,7 @@ public class ArkuiSmallWindowSettings extends DashboardFragment
             Settings.System.ARKUI_SMALL_WINDOW_EDGE_DOCK_FOREGROUND,
             Settings.System.ARKUI_SMALL_WINDOW_HAPTICS,
     };
-    private static final int[] SWITCH_DEFAULTS = {1, 0, 0, 0, 1, 1, 1};
+    private static final int[] SWITCH_DEFAULTS = {1, 1, 0, 0, 1, 1, 1};
     private static final String[] CHOICE_KEYS = {
             Settings.System.ARKUI_SMALL_WINDOW_MODE,
             Settings.System.ARKUI_SMALL_WINDOW_SIZE,
@@ -65,7 +65,7 @@ public class ArkuiSmallWindowSettings extends DashboardFragment
             Settings.System.POP_UP_DOUBLE_TAP_ACTION,
     };
     private static final int[] CHOICE_DEFAULTS = {
-            SmallWindowSettings.MODE_FLYME, 1, 0, 0, 3,
+            SmallWindowSettings.MODE_HYPEROS, 1, 0, 0, 3,
     };
     private static final String[] APP_KEYS = {
             Settings.System.ARKUI_SMALL_WINDOW_BLACKLIST,
@@ -235,7 +235,7 @@ public class ArkuiSmallWindowSettings extends DashboardFragment
                     || Settings.System.getInt(mResolver,
                             Settings.System.POP_UP_NOTIFICATION_JUMP_LANDSCAPE, 0) != 0;
             final boolean notificationDrag = Settings.System.getInt(mResolver,
-                    Settings.System.ARKUI_SMALL_WINDOW_NOTIFICATION_DRAG, 0) != 0;
+                    Settings.System.ARKUI_SMALL_WINDOW_NOTIFICATION_DRAG, 1) != 0;
             findPreference(Settings.System.POP_UP_NOTIFICATION_BLACKLIST)
                     .setEnabled(enabled && (notifications || notificationDrag) && mAppsLoaded);
         } finally {

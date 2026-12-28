@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="fuxi_haptics_title">马达调校</string>
+    <string name="fuxi_haptics_summary">系统触感、键盘强度和应用反馈</string>
+    <string name="fuxi_haptics_enabled">启用触感调校</string>
+    <string name="fuxi_haptics_enabled_summary">遵循系统振动设置。关闭后恢复系统默认的触感映射。</string>
+    <string name="fuxi_haptics_style">触感风格</string>
+    <string name="fuxi_haptics_touch">触感强度</string>
+    <string name="fuxi_haptics_keyboard">键盘强度</string>
+    <string name="fuxi_haptics_preview_touch">试听开关触感</string>
+    <string name="fuxi_haptics_preview_keyboard">试听键盘触感</string>
+    <string name="fuxi_haptics_apps">适配应用短振动</string>
+    <string name="fuxi_haptics_apps_summary">适配部分应用的单次短触感，保留来电、通知和闹钟的振动模式。</string>
+    <string name="fuxi_haptics_reset">恢复调校默认值</string>
+    <string-array name="fuxi_haptics_styles">
+        <item>均衡</item>
+        <item>清脆</item>
+        <item>结实</item>
+    </string-array>
+</resources>

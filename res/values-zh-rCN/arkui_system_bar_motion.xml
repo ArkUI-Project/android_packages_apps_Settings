@@ -11,4 +11,6 @@
     <string name="arkui_navigation_bar_fade_value">%1$d 毫秒</string>
     <string name="arkui_predictive_back_animation_title">预见性返回动画</string>
     <string name="arkui_predictive_back_animation_summary">提前预览返回目标。关闭后仍可正常返回和使用侧边栏停顿手势。</string>
+    <string name="arkui_hide_ime_bar_title">隐藏输入法底栏</string>
+    <string name="arkui_hide_ime_bar_summary">移除键盘下方的系统底栏，包括收起和切换按钮。仍可使用返回手势收起键盘。</string>
 </resources>

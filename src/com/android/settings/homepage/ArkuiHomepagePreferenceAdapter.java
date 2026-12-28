@@ -32,6 +32,22 @@ public class ArkuiHomepagePreferenceAdapter extends RoundCornerPreferenceAdapter
     protected int getRoundCornerDrawableRes(int position, boolean isSelected) {
         final int background = super.getRoundCornerDrawableRes(position, isSelected);
         if (isSelected) {
+            if (background == com.android.settingslib.widget.theme.R.drawable
+                    .settingslib_round_background_top_selected) {
+                return R.drawable.arkui_home_row_top_selected;
+            }
+            if (background == com.android.settingslib.widget.theme.R.drawable
+                    .settingslib_round_background_bottom_selected) {
+                return R.drawable.arkui_home_row_bottom_selected;
+            }
+            if (background == com.android.settingslib.widget.theme.R.drawable
+                    .settingslib_round_background_center_selected) {
+                return R.drawable.arkui_home_row_center_selected;
+            }
+            if (background == com.android.settingslib.widget.theme.R.drawable
+                    .settingslib_round_background_selected) {
+                return R.drawable.arkui_home_row_single_selected;
+            }
             return background;
         }
         if (background == com.android.settingslib.widget.theme.R.drawable

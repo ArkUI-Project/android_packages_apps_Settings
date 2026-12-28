@@ -24,6 +24,7 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
     private final ContentObserver mObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
         @Override public void onChange(boolean selfChange) { if (isAdded()) refresh(); }
     };
+    private static final String HIDE_IME_BAR = Settings.Secure.ARKUI_HIDE_IME_BAR;
     private static final String NAVIGATION_FOLLOW = Settings.System.ARKUI_NAVIGATION_BAR_FOLLOW;
     private static final String NAVIGATION_FADE = Settings.System.ARKUI_NAVIGATION_BAR_FADE;
     private static final String[] KEYS = {NAVIGATION_FOLLOW, NAVIGATION_FADE};
@@ -34,6 +35,9 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        findPreference(HIDE_IME_BAR).setOnPreferenceChangeListener((preference, value) ->
+                Settings.Secure.putInt(requireContext().getContentResolver(), HIDE_IME_BAR,
+                        (Boolean) value ? 1 : 0));
         findPreference(NAVIGATION_FOLLOW).setOnPreferenceChangeListener((preference, value) ->
                 Settings.System.putInt(requireContext().getContentResolver(), NAVIGATION_FOLLOW,
                         (Boolean) value ? 1 : 0));
@@ -51,6 +55,8 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
         if (!available(requireContext())) { finish(); return; }
         for (String key : KEYS) requireContext().getContentResolver().registerContentObserver(
                 Settings.System.getUriFor(key), false, mObserver);
+        requireContext().getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor(HIDE_IME_BAR), false, mObserver);
         refresh();
     }
 
@@ -62,6 +68,11 @@ public class ArkuiSystemBarMotionSettings extends DashboardFragment {
     private void refresh() {
         var resolver = requireContext().getContentResolver();
         boolean gestures = SystemBarFollowSettings.isGestureNavigation(requireContext());
+        TwoStatePreference hideBar = findPreference(HIDE_IME_BAR);
+        hideBar.setEnabled(gestures);
+        hideBar.setChecked(gestures && Settings.Secure.getInt(resolver, HIDE_IME_BAR, 0) != 0);
+        hideBar.setSummary(gestures ? R.string.arkui_hide_ime_bar_summary
+                : R.string.arkui_navigation_bar_follow_requires_gestures);
         boolean enabled = Settings.System.getInt(resolver, NAVIGATION_FOLLOW,
                 SystemBarFollowSettings.DEFAULT_NAVIGATION_BAR_FOLLOW) != 0;
         TwoStatePreference toggle = findPreference(NAVIGATION_FOLLOW);

@@ -13,4 +13,9 @@
         android:key="arkui_navigation_bar_fade"
         android:title="@string/arkui_navigation_bar_fade_title"
         android:persistent="false" />
+    <com.android.settingslib.widget.AppSwitchPreference
+        android:key="arkui_hide_ime_bar"
+        android:title="@string/arkui_hide_ime_bar_title"
+        android:summary="@string/arkui_hide_ime_bar_summary"
+        android:persistent="false" />
 </PreferenceScreen>

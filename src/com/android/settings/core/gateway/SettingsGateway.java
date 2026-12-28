@@ -394,6 +394,7 @@ public class SettingsGateway {
             com.android.settings.arkui.ArkuiSecurityPrivacySettings.class.getName(),
             com.android.settings.arkui.ArkuiSmallWindowSettings.class.getName(),
             com.android.settings.arkui.ArkuiSystemBarMotionSettings.class.getName(),
+            com.android.settings.arkui.FuxiHapticsSettings.class.getName(),
             NetworkDashboardFragment.class.getName(),
             ConnectedDeviceDashboardFragment.class.getName(),
             UsbDetailsFragment.class.getName(),

@@ -111,6 +111,13 @@
             android:order="-90"
             settings:controller="com.android.settings.accessibility.VibrationPreferenceController"
             settings:keywords="@string/keywords_vibration"/>
+        <Preference
+            android:key="arkui_fuxi_haptics_page"
+            android:title="@string/fuxi_haptics_title"
+            android:summary="@string/fuxi_haptics_summary"
+            android:order="-89"
+            android:fragment="com.android.settings.arkui.FuxiHapticsSettings"
+            settings:controller="com.android.settings.arkui.FuxiHapticsPreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- Sound patterns category -->

@@ -11,4 +11,6 @@
     <string name="arkui_navigation_bar_fade_value">%1$d ms</string>
     <string name="arkui_predictive_back_animation_title">Predictive back animation</string>
     <string name="arkui_predictive_back_animation_summary">Preview where a back gesture will take you. Back gestures and sidebar hold remain available when off.</string>
+    <string name="arkui_hide_ime_bar_title">Hide keyboard bottom bar</string>
+    <string name="arkui_hide_ime_bar_summary">Remove the system strip below the keyboard, including the dismiss and switch buttons. Swipe back to dismiss the keyboard.</string>
 </resources>

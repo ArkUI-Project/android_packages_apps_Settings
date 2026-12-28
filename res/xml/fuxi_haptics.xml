@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project. SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/fuxi_haptics_title">
+    <SwitchPreferenceCompat
+        android:key="arkui_fuxi_haptics"
+        android:title="@string/fuxi_haptics_enabled"
+        android:summary="@string/fuxi_haptics_enabled_summary"
+        android:persistent="false" />
+    <ListPreference
+        android:key="arkui_fuxi_haptic_style"
+        android:title="@string/fuxi_haptics_style"
+        android:dependency="arkui_fuxi_haptics"
+        android:entries="@array/fuxi_haptics_styles"
+        android:entryValues="@array/fuxi_haptics_style_ids"
+        android:persistent="false" />
+    <com.android.settingslib.widget.SliderPreference
+        android:key="arkui_fuxi_touch_strength"
+        android:title="@string/fuxi_haptics_touch"
+        android:dependency="arkui_fuxi_haptics"
+        android:persistent="false" />
+    <Preference
+        android:key="preview_touch"
+        android:title="@string/fuxi_haptics_preview_touch"
+        android:dependency="arkui_fuxi_haptics"
+        android:persistent="false" />
+    <com.android.settingslib.widget.SliderPreference
+        android:key="arkui_fuxi_keyboard_strength"
+        android:title="@string/fuxi_haptics_keyboard"
+        android:dependency="arkui_fuxi_haptics"
+        android:persistent="false" />
+    <Preference
+        android:key="preview_keyboard"
+        android:title="@string/fuxi_haptics_preview_keyboard"
+        android:dependency="arkui_fuxi_haptics"
+        android:persistent="false" />
+    <SwitchPreferenceCompat
+        android:key="arkui_fuxi_app_haptics"
+        android:title="@string/fuxi_haptics_apps"
+        android:dependency="arkui_fuxi_haptics"
+        android:summary="@string/fuxi_haptics_apps_summary"
+        android:persistent="false" />
+    <Preference
+        android:key="reset_haptics"
+        android:title="@string/fuxi_haptics_reset"
+        android:persistent="false" />
+</PreferenceScreen>

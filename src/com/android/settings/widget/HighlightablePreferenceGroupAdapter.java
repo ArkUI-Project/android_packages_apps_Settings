@@ -23,6 +23,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.TransitionDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -266,6 +267,10 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
 
         TransitionDrawable transitionDrawable = new TransitionDrawable(
                 new Drawable[]{backgroundFromDrawable, backgroundToDrawable});
+        // The normal preference background carries horizontal ripple padding while the
+        // highlighted one does not. The default PADDING_MODE_NEST would inset the second
+        // layer by that padding and make the highlight smaller than the target row.
+        transitionDrawable.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
         v.setBackground(transitionDrawable);
 
         final ValueAnimator fadeInLoop =
@@ -375,6 +380,10 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
 
         TransitionDrawable transitionDrawable = new TransitionDrawable(
                 new Drawable[]{backgroundFromDrawable, backgroundToDrawable});
+        // The normal preference background carries horizontal ripple padding while the
+        // highlighted one does not. The default PADDING_MODE_NEST would inset the second
+        // layer by that padding and make the highlight smaller than the target row.
+        transitionDrawable.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
         v.setBackground(transitionDrawable);
 
         final ValueAnimator colorAnimation =
