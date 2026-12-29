@@ -33,7 +33,7 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
     private final Map<String, CharSequence> mDescriptions = new LinkedHashMap<>();
     private int mGeneration;
     private boolean mLoaded;
-    private boolean mIosStyle;
+    private boolean mPresetStyle;
 
     @Override
     public int getMetricsCategory() { return SettingsEnums.SETTINGS_SYSTEM_CATEGORY; }
@@ -50,7 +50,7 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
         final ListPreference style = findPreference("pref_motion_style");
         style.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
         style.setOnPreferenceChangeListener((preference, value) -> {
-            if ("0".equals(value) || "1".equals(value)) {
+            if (style.findIndexOfValue((String) value) >= 0) {
                 request("set_preference", preference.getKey(), Integer.parseInt((String) value));
             }
             return false;
@@ -101,10 +101,10 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
 
     private void setControlsEnabled(boolean enabled) {
         for (String key : mDescriptions.keySet()) {
-            findPreference(key).setEnabled(enabled && !mIosStyle);
+            findPreference(key).setEnabled(enabled && !mPresetStyle);
         }
         findPreference("pref_motion_style").setEnabled(enabled);
-        findPreference("motion_reset").setEnabled(enabled && !mIosStyle);
+        findPreference("motion_reset").setEnabled(enabled && !mPresetStyle);
     }
 
     private void setControlsVisible(boolean visible) {
@@ -143,9 +143,9 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
                 final Bundle styleSpec = motion.getBundle("pref_motion_style");
                 final ListPreference style = findPreference("pref_motion_style");
                 style.setVisible(styleSpec != null);
-                mIosStyle = styleSpec != null && styleSpec.getInt("value") == 1;
-                if (styleSpec != null) style.setValue(Integer.toString(styleSpec.getInt("value")));
-                findPreference("motion_style_hint").setVisible(mIosStyle);
+                mPresetStyle = styleSpec != null && styleSpec.getInt("value") != 0;
+                if (styleSpec != null) ArkuiDesktopSettings.bindMotionStyle(style, styleSpec);
+                findPreference("motion_style_hint").setVisible(mPresetStyle);
                 for (Map.Entry<String, CharSequence> entry : mDescriptions.entrySet()) {
                     ArkuiMotionPreference slider = findPreference(entry.getKey());
                     Bundle spec = motion.getBundle(entry.getKey());
@@ -169,8 +169,8 @@ public class ArkuiDesktopAdvancedSettings extends DashboardFragment {
                             current, unit, spec.getInt("default"), entry.getValue()));
                 }
                 mLoaded = true;
-                setControlsVisible(!mIosStyle);
-                findPreference("motion_reset").setVisible(!mIosStyle);
+                setControlsVisible(!mPresetStyle);
+                findPreference("motion_reset").setVisible(!mPresetStyle);
                 setControlsEnabled(true);
                 if ("reset_animation_preferences".equals(method)) {
                     Toast.makeText(getContext(), R.string.arkui_motion_saved,

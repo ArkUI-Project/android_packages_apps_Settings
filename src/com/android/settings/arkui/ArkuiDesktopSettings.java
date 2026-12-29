@@ -63,6 +63,18 @@ public class ArkuiDesktopSettings extends DashboardFragment
     private ContentResolver mResolver;
     private int mGeneration;
     private boolean mLoaded;
+    // A separately updated Settings APK can still be paired with a two-style Launcher.
+    static void bindMotionStyle(ListPreference row, Bundle spec) {
+        android.content.res.Resources res = row.getContext().getResources();
+        CharSequence[] entries = res.getTextArray(R.array.arkui_motion_styles);
+        CharSequence[] values = res.getTextArray(R.array.arkui_motion_style_values);
+        int count = Math.min(entries.length, Math.min(values.length,
+                Math.max(1, spec.getInt("max", 1)) + 1));
+        row.setEntries(java.util.Arrays.copyOf(entries, count));
+        row.setEntryValues(java.util.Arrays.copyOf(values, count));
+        row.setValue(Integer.toString(spec.getInt("value")));
+    }
+
     private final ContentObserver mObserver = new ContentObserver(
             new Handler(Looper.getMainLooper())) {
         @Override
@@ -146,7 +158,7 @@ public class ArkuiDesktopSettings extends DashboardFragment
             return false;
         }
         if (MOTION_STYLE.equals(preference.getKey())) {
-            if ("0".equals(newValue) || "1".equals(newValue)) {
+            if (((ListPreference) preference).findIndexOfValue((String) newValue) >= 0) {
                 requestPreferences(MOTION_STYLE, Integer.parseInt((String) newValue));
             }
             return false;
@@ -220,7 +232,7 @@ public class ArkuiDesktopSettings extends DashboardFragment
                 final Bundle style = motion == null ? null : motion.getBundle(MOTION_STYLE);
                 final ListPreference motionStyle = findPreference(MOTION_STYLE);
                 motionStyle.setVisible(style != null);
-                if (style != null) motionStyle.setValue(Integer.toString(style.getInt("value")));
+                if (style != null) bindMotionStyle(motionStyle, style);
                 final ArkuiDesktopModePreference mode = findPreference("pref_standard_desktop");
                 mode.setStandard(standard);
                 findPreference("desktop_drawer").setVisible(!standard);
