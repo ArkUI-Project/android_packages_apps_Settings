@@ -3,6 +3,10 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="@string/arkui_lyrics_title">
     <com.android.settings.widget.SettingsMainSwitchPreference android:key="arkui_status_bar_lyrics" android:title="@string/arkui_lyrics_enable" android:persistent="false" />
     <com.android.settingslib.widget.TopIntroPreference android:title="@string/arkui_lyrics_intro" />
+    <com.android.settingslib.widget.AppSwitchPreference
+        android:key="arkui_status_headset_chip"
+        android:title="@string/arkui_headset_chip"
+        android:persistent="false" />
     <PreferenceCategory android:title="@string/arkui_lyrics_playback">
         <com.android.settingslib.widget.AppSwitchPreference android:key="arkui_lyrics_title_fallback" android:title="@string/arkui_lyrics_fallback" android:summary="@string/arkui_lyrics_fallback_summary" android:persistent="false" />
         <com.android.settingslib.widget.SliderPreference android:key="arkui_lyrics_offset" android:title="@string/arkui_lyrics_offset" android:persistent="false" />

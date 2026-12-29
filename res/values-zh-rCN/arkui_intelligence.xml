@@ -35,10 +35,10 @@
     <string name="arkui_sms_code_duration">建议有效时长</string>
     <string name="arkui_sms_code_clear">自动清除已复制的验证码</string>
     <string name="arkui_sms_code_clear_summary">复制 2 分钟后，如果剪贴板仍是这条验证码则自动清除，保留之后复制的其他内容。</string>
-    <string name="arkui_lyrics_title">状态栏歌词</string>
-    <string name="arkui_lyrics_summary">跟随音乐显示歌词，调整样式与同步效果</string>
-    <string name="arkui_lyrics_enable">显示状态栏歌词</string>
-    <string name="arkui_lyrics_intro">跟随播放器提供的歌词，支持带时间轴的 LRC 和蓝牙歌词标题。支持的播放器需开启蓝牙或车载歌词；暂停时隐藏，并优先显示通话、录屏和系统指示。</string>
+    <string name="arkui_lyrics_title">动态栏</string>
+    <string name="arkui_lyrics_summary">歌词和蓝牙耳机连接提示</string>
+    <string name="arkui_lyrics_enable">显示动态栏</string>
+    <string name="arkui_lyrics_intro">在状态栏显示同步歌词。蓝牙耳机连接时短暂显示名称和电量，随后恢复歌词。通话和录屏提示优先。</string>
     <string name="arkui_lyrics_playback">播放与同步</string>
     <string name="arkui_lyrics_fallback">没有歌词时显示媒体标题</string>
     <string name="arkui_lyrics_fallback_summary">兼容通过蓝牙媒体标题逐句发送歌词的播放器。</string>
@@ -49,4 +49,5 @@
     <string name="arkui_lyrics_width">歌词最大宽度</string>
     <string name="arkui_lyrics_text_size">歌词字号</string>
     <string name="arkui_lyrics_attribution">参考 AviumLyricBarCore © 2026 The AviumUI Project，采用 Apache 2.0 许可证。ArkUI 原生显示与本地时间轴 © 2026 The ArkUI Project。歌词由播放器提供，版权归原作者及提供方所有。</string>
+    <string name="arkui_headset_chip">显示蓝牙耳机连接提示</string>
 </resources>
