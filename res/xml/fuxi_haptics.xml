@@ -44,4 +44,9 @@
         android:key="reset_haptics"
         android:title="@string/fuxi_haptics_reset"
         android:persistent="false" />
+    <Preference
+        android:key="copy_patterns"
+        android:title="@string/fuxi_copy"
+        android:summary="@string/fuxi_hint"
+        android:persistent="false" />
 </PreferenceScreen>

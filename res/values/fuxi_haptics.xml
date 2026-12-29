@@ -19,4 +19,72 @@
         <item>Firm</item>
     </string-array>
     <string-array name="fuxi_haptics_style_ids" translatable="false"><item>0</item><item>1</item><item>2</item></string-array>
+    <string name="fuxi_wave">Waveform</string>
+    <string name="fuxi_strength">Strength · %1$d%%</string>
+    <string name="fuxi_count">Number of pulses</string>
+    <string name="fuxi_gap">Pause · %1$d ms</string>
+    <string name="fuxi_decay">Strength reduction per repeat · %1$d%%</string>
+    <string name="fuxi_preview">Preview</string>
+    <string name="fuxi_restore">Restore this action to current style</string>
+    <string name="fuxi_app_group">App short pulses</string>
+    <string name="fuxi_key_group">Keyboard</string>
+    <string name="fuxi_system_group">System actions</string>
+    <string name="fuxi_write_failed">Unable to save tuning</string>
+    <string name="fuxi_pattern_summary">%1$s · %2$d%% · ×%3$d</string>
+    <string name="fuxi_copy">Copy complete tuning profile</string>
+    <string name="fuxi_hint">Saved actions override the style. Strength scales with the touch or keyboard slider. Apps may request weaker feedback.</string>
+    <string-array name="fuxi_waves">
+        <item>Click</item>
+        <item>Thud</item>
+        <item>Spin</item>
+        <item>Quick-rise</item>
+        <item>Slow-rise</item>
+        <item>Quick-fall</item>
+        <item>Tick</item>
+        <item>Low-tick</item>
+    </string-array>
+    <string-array name="fuxi_actions">
+        <item>Long press</item>
+        <item>Context click</item>
+        <item>Switch on</item>
+        <item>Switch off</item>
+        <item>Confirm</item>
+        <item>Reject</item>
+        <item>Drag start</item>
+        <item>Drag crossing</item>
+        <item>Text selection</item>
+        <item>Clock tick</item>
+        <item>Date selection</item>
+        <item>Slider step</item>
+        <item>Fine slider step</item>
+        <item>Scroll step</item>
+        <item>Scroll focus</item>
+        <item>Scroll limit</item>
+        <item>Gesture start</item>
+        <item>Gesture end</item>
+        <item>Gesture threshold reached</item>
+        <item>Gesture threshold cleared</item>
+        <item>Virtual key press</item>
+        <item>Virtual key release</item>
+        <item>Assistant button</item>
+        <item>Power key hold</item>
+        <item>Biometric success</item>
+        <item>Biometric failure</item>
+        <item>Keyboard press</item>
+        <item>Keyboard release</item>
+        <item>IME short pulse</item>
+        <item>WeChat</item>
+        <item>QQ</item>
+        <item>Douyin</item>
+        <item>Alipay</item>
+        <item>Pinduoduo</item>
+        <item>Amap</item>
+        <item>Bilibili</item>
+        <item>Tomato Novel</item>
+    </string-array>
+    <string name="fuxi_pulses">Pulses: %1$d</string>
+    <string name="fuxi_less">Decrease by one</string>
+    <string name="fuxi_more">Increase by one</string>
+    <string name="fuxi_result">Master %1$d%% · Pulse levels %2$s</string>
+    <string name="fuxi_reset_warning">Reset all actions, styles and strengths? Copy your profile first to keep a record.</string>
 </resources>

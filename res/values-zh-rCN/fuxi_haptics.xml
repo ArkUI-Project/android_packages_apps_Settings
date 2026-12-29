@@ -18,4 +18,72 @@
         <item>清脆</item>
         <item>结实</item>
     </string-array>
+    <string name="fuxi_wave">波形</string>
+    <string name="fuxi_strength">单项强度 · %1$d%%</string>
+    <string name="fuxi_count">振动次数</string>
+    <string name="fuxi_gap">振动间隔 · %1$d 毫秒</string>
+    <string name="fuxi_decay">每次重复衰减 · %1$d%%</string>
+    <string name="fuxi_preview">预播放</string>
+    <string name="fuxi_restore">此项恢复为当前风格</string>
+    <string name="fuxi_app_group">应用短振动</string>
+    <string name="fuxi_key_group">键盘行为</string>
+    <string name="fuxi_system_group">系统行为</string>
+    <string name="fuxi_write_failed">无法保存调校参数</string>
+    <string name="fuxi_pattern_summary">%1$s · %2$d%% · %3$d 次</string>
+    <string name="fuxi_copy">复制完整调校配置</string>
+    <string name="fuxi_hint">单项保存后优先于全局风格，强度与触感或键盘总强度相乘。应用请求较弱时，实际反馈可能比预播放轻。</string>
+    <string-array name="fuxi_waves">
+        <item>轻击</item>
+        <item>重击</item>
+        <item>旋转</item>
+        <item>快升</item>
+        <item>缓升</item>
+        <item>快降</item>
+        <item>刻度</item>
+        <item>低频刻度</item>
+    </string-array>
+    <string-array name="fuxi_actions">
+        <item>长按</item>
+        <item>上下文点击</item>
+        <item>开启开关</item>
+        <item>关闭开关</item>
+        <item>操作确认</item>
+        <item>操作拒绝</item>
+        <item>开始拖动</item>
+        <item>拖动跨越</item>
+        <item>移动文本手柄</item>
+        <item>时钟刻度</item>
+        <item>选择日期</item>
+        <item>滑杆刻度</item>
+        <item>密集刻度</item>
+        <item>滚动刻度</item>
+        <item>滚动选中</item>
+        <item>滚动边界</item>
+        <item>手势开始</item>
+        <item>手势结束</item>
+        <item>越过手势阈值</item>
+        <item>退回手势阈值</item>
+        <item>虚拟键按下</item>
+        <item>虚拟键松开</item>
+        <item>助手按键</item>
+        <item>长按电源键</item>
+        <item>生物识别成功</item>
+        <item>生物识别失败</item>
+        <item>键盘按下</item>
+        <item>键盘松开</item>
+        <item>输入法短振动</item>
+        <item>微信</item>
+        <item>QQ</item>
+        <item>抖音</item>
+        <item>支付宝</item>
+        <item>拼多多</item>
+        <item>高德地图</item>
+        <item>哔哩哔哩</item>
+        <item>番茄小说</item>
+    </string-array>
+    <string name="fuxi_pulses">振动 %1$d 次</string>
+    <string name="fuxi_less">减少一格</string>
+    <string name="fuxi_more">增加一格</string>
+    <string name="fuxi_result">总强度 %1$d%% · 各次输出 %2$s</string>
+    <string name="fuxi_reset_warning">将清除全部单项调校，并恢复默认风格和强度。建议先复制配置留存。</string>
 </resources>
