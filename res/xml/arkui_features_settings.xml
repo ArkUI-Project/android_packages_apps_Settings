@@ -95,6 +95,11 @@
             android:summary="@string/arkui_ad_skip_summary"
             android:icon="@drawable/ic_settings_ad_skip"
             android:fragment="com.android.settings.arkui.adskip.AdSkipSettingsFragment" />
+        <Preference android:key="arkui_ad_sdk_guard"
+            android:title="@string/arkui_ad_sdk_title"
+            android:summary="@string/arkui_ad_sdk_summary"
+            android:icon="@drawable/ic_settings_ad_sdk"
+            android:fragment="com.android.settings.arkui.adsdk.AdSdkGuardFragment" />
         <Preference
             android:key="arkui_recognition_settings"
             android:title="@string/arkui_recognition_title"

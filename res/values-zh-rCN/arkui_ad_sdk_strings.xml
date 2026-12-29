@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_ad_sdk_title">广告 SDK 拦截</string>
+    <string name="arkui_ad_sdk_summary">阻止应用内的广告 SDK 启动</string>
+    <string name="arkui_ad_sdk_enable">使用广告 SDK 拦截</string>
+    <string name="arkui_ad_sdk_intro">许多应用内含广告 SDK，会随应用一起启动。开启后，系统会告知应用广告不可用，这些 SDK 不会启动，也不会请求广告。</string>
+    <string name="arkui_ad_sdk_blocked">已拦截</string>
+    <string name="arkui_ad_sdk_blocked_none">暂无</string>
+    <string name="arkui_ad_sdk_excluded_intro">开启下方应用的开关后，该应用的广告 SDK 会照常启动。</string>
+    <string name="arkui_ad_sdk_pangle">穿山甲</string>
+    <string name="arkui_ad_sdk_tencent">腾讯优量汇</string>
+    <string name="arkui_ad_sdk_admob">Google AdMob</string>
+    <string name="arkui_ad_sdk_unity">Unity Ads</string>
+    <string name="arkui_ad_sdk_note">更改在应用下次启动时生效。支持穿山甲、腾讯优量汇、Google AdMob 和 Unity Ads 的已知接口。应用自己投放的广告和网页广告不受影响，看广告领奖励的功能将不可用。如果某个应用出现异常，请在“排除的应用”中开启它。</string>
+</resources>
