@@ -45,8 +45,12 @@
         android:title="@string/fuxi_haptics_reset"
         android:persistent="false" />
     <Preference
-        android:key="copy_patterns"
-        android:title="@string/fuxi_copy"
+        android:key="export_patterns"
+        android:title="@string/fuxi_export"
         android:summary="@string/fuxi_hint"
         android:persistent="false" />
+    <Preference android:key="fuxi_mapping" android:title="@string/fuxi_mapping" android:persistent="false" />
+    <Preference android:key="fuxi_store" android:title="@string/fuxi_store" android:persistent="false" />
+    <Preference android:key="fuxi_switch_profile" android:title="@string/fuxi_switch_profile" android:persistent="false" />
+    <Preference android:key="fuxi_import" android:title="@string/fuxi_import" android:persistent="false" />
 </PreferenceScreen>

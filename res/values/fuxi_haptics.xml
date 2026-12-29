@@ -31,7 +31,6 @@
     <string name="fuxi_system_group">System actions</string>
     <string name="fuxi_write_failed">Unable to save tuning</string>
     <string name="fuxi_pattern_summary">%1$s · %2$d%% · ×%3$d</string>
-    <string name="fuxi_copy">Copy complete tuning profile</string>
     <string name="fuxi_hint">Saved actions override the style. Strength scales with the touch or keyboard slider. Apps may request weaker feedback.</string>
     <string-array name="fuxi_waves">
         <item>Click</item>
@@ -86,5 +85,30 @@
     <string name="fuxi_less">Decrease by one</string>
     <string name="fuxi_more">Increase by one</string>
     <string name="fuxi_result">Master %1$d%% · Pulse levels %2$s</string>
-    <string name="fuxi_reset_warning">Reset all actions, styles and strengths? Copy your profile first to keep a record.</string>
+    <string name="fuxi_export">Export JSON file</string>
+    <string name="fuxi_exported">Profile saved</string>
+    <string name="fuxi_export_error">Could not write the profile. Choose a different location.</string>
+    <string name="fuxi_timed">Custom pulse duration</string>
+    <string name="fuxi_duration">Each pulse · %1$d ms</string>
+    <string name="fuxi_delay">Start delay · %1$d ms</string>
+    <string name="fuxi_attack">Rise · %1$d%% of pulse</string>
+    <string name="fuxi_release">Fade · %1$d%% of pulse</string>
+    <string name="fuxi_timed_note">Uses timed pulses instead of fixed waveforms. Ramps are rounded down to whole milliseconds. Hardware may limit very short pulses.</string>
+    <string name="fuxi_no_amplitude">This motor interface supports timing only. Strength and ramps are unavailable in this mode.</string>
+    <string name="fuxi_time_summary">%1$d ms each · %2$d ms total</string>
+    <string name="fuxi_reset_warning">Clear custom actions and reset style and strength? Export a JSON file first to keep a record.</string>
+    <string name="fuxi_ramp_summary">Rise %1$d ms · Fade %2$d ms</string>
+    <string name="fuxi_custom">Individual pulses</string>
+    <string name="fuxi_segment_time">Pulse %1$d · %2$d ms</string>
+    <string name="fuxi_segment_level">Pulse %1$d · %2$d%% peak</string>
+    <string name="fuxi_curve_summary">%1$d pulses · %2$d ms total</string>
+    <string name="fuxi_import">Load profile from JSON</string>
+    <string name="fuxi_mapping">Map app feedback</string>
+    <string name="fuxi_automatic">Follow default</string>
+    <string name="fuxi_invalid">Invalid profile or app limit reached</string>
+    <string name="fuxi_store">Save current profile to slot</string>
+    <string name="fuxi_switch_profile">Switch profile</string>
+    <string name="fuxi_empty">Empty slot</string>
+    <string name="fuxi_replace">Replace current tuning?</string>
+    <style name="FuxiHapticEditorTheme" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar" />
 </resources>

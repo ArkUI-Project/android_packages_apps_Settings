@@ -30,7 +30,6 @@
     <string name="fuxi_system_group">系统行为</string>
     <string name="fuxi_write_failed">无法保存调校参数</string>
     <string name="fuxi_pattern_summary">%1$s · %2$d%% · %3$d 次</string>
-    <string name="fuxi_copy">复制完整调校配置</string>
     <string name="fuxi_hint">单项保存后优先于全局风格，强度与触感或键盘总强度相乘。应用请求较弱时，实际反馈可能比预播放轻。</string>
     <string-array name="fuxi_waves">
         <item>轻击</item>
@@ -85,5 +84,29 @@
     <string name="fuxi_less">减少一格</string>
     <string name="fuxi_more">增加一格</string>
     <string name="fuxi_result">总强度 %1$d%% · 各次输出 %2$s</string>
-    <string name="fuxi_reset_warning">将清除全部单项调校，并恢复默认风格和强度。建议先复制配置留存。</string>
+    <string name="fuxi_export">导出 JSON 文件</string>
+    <string name="fuxi_exported">调校文件已保存</string>
+    <string name="fuxi_export_error">无法写入调校文件，请更换保存位置</string>
+    <string name="fuxi_timed">自定义脉冲时长</string>
+    <string name="fuxi_duration">单击持续时间 · %1$d 毫秒</string>
+    <string name="fuxi_delay">起振延迟 · %1$d 毫秒</string>
+    <string name="fuxi_attack">渐强段 · 占单击 %1$d%%</string>
+    <string name="fuxi_release">渐弱段 · 占单击 %1$d%%</string>
+    <string name="fuxi_timed_note">开启后使用定时脉冲，替代固定波形。渐强和渐弱按整毫秒向下取整，极短脉冲受硬件限制。</string>
+    <string name="fuxi_no_amplitude">当前接口不支持连续幅度控制。定时模式仅调节时间和次数。</string>
+    <string name="fuxi_time_summary">单击 %1$d 毫秒 · 共 %2$d 毫秒</string>
+    <string name="fuxi_reset_warning">将清除所有单项调校并重置风格和强度。建议先导出 JSON 文件。</string>
+    <string name="fuxi_ramp_summary">渐强 %1$d 毫秒 · 渐弱 %2$d 毫秒</string>
+    <string name="fuxi_custom">逐段编辑</string>
+    <string name="fuxi_segment_time">第 %1$d 段 · %2$d 毫秒</string>
+    <string name="fuxi_segment_level">第 %1$d 段 · 峰值 %2$d%%</string>
+    <string name="fuxi_curve_summary">%1$d 段 · 总计 %2$d 毫秒</string>
+    <string name="fuxi_import">从 JSON 加载配置</string>
+    <string name="fuxi_mapping">应用触感映射</string>
+    <string name="fuxi_automatic">恢复默认映射</string>
+    <string name="fuxi_invalid">配置无效或映射已达上限</string>
+    <string name="fuxi_store">保存当前方案到槽位</string>
+    <string name="fuxi_switch_profile">切换调校方案</string>
+    <string name="fuxi_empty">空槽位</string>
+    <string name="fuxi_replace">替换当前调校方案？</string>
 </resources>
