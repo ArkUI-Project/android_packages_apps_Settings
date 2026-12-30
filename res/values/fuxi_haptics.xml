@@ -72,6 +72,8 @@
         <item>Power key hold</item>
         <item>Biometric success</item>
         <item>Biometric failure</item>
+        <item>Swipe up to overview</item>
+        <item>Small window threshold</item>
         <item>Keyboard press</item>
         <item>Keyboard release</item>
         <item>IME short pulse</item>
@@ -116,4 +118,5 @@
     <style name="FuxiHapticEditorTheme" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar" />
     <string name="fuxi_native_note">System controls strength and duration. Custom timing replaces the hardware effect.</string>
     <string name="fuxi_system_test">Save and test system feedback</string>
+    <string name="fuxi_native_repeat">Play %1$d times · gap %2$d ms</string>
 </resources>

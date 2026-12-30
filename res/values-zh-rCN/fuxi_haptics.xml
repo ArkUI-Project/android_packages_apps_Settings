@@ -71,6 +71,8 @@
         <item>长按电源键</item>
         <item>生物识别成功</item>
         <item>生物识别失败</item>
+        <item>应用上滑进入多任务</item>
+        <item>小窗触发阈值</item>
         <item>键盘按下</item>
         <item>键盘松开</item>
         <item>输入法短振动</item>
@@ -114,4 +116,5 @@
     <string name="fuxi_replace">替换当前调校方案？</string>
     <string name="fuxi_native_note">强度和时长由系统控制。开启自定义时长会切换为定时脉冲。</string>
     <string name="fuxi_system_test">保存并实测系统触感</string>
+    <string name="fuxi_native_repeat">播放 %1$d 次 · 间隔 %2$d 毫秒</string>
 </resources>

@@ -213,17 +213,14 @@ final class FuxiPatternEditor {
             ((View) bar.getTag()).setVisibility(variable ? View.VISIBLE : View.GONE);
         }
         boolean fixed = !timed && wave >= 9;
-        countLabel.setVisibility(fixed ? View.GONE : View.VISIBLE);
-        mCount.setVisibility(fixed ? View.GONE : View.VISIBLE);
-        ((View) mDelay.getTag()).setVisibility(fixed ? View.GONE : View.VISIBLE);
         if (fixed) {
             ((View) mStrength.getTag()).setVisibility(View.GONE);
-            mRepeat.setVisibility(View.GONE);
+
         }
         boolean multi = timed && custom.isChecked();
         custom.setVisibility(timed ? View.VISIBLE : View.GONE);
         ((View) mDuration.getTag()).setVisibility(multi ? View.GONE : View.VISIBLE);
-        ((View) mDecay.getTag()).setVisibility(variable && !multi ? View.VISIBLE : View.GONE);
+        ((View) mDecay.getTag()).setVisibility(variable && !multi && !fixed ? View.VISIBLE : View.GONE);
         for (int i = 0; i < points.length; i++) {
             ((View) points[i].getTag()).setVisibility(multi && i / 2 < count()
                     && (variable || i % 2 == 0) ? View.VISIBLE : View.GONE);
@@ -231,7 +228,8 @@ final class FuxiPatternEditor {
         Pattern p = current();
         graph.bind(timed && variable ? activeProfile.compose(activeAction, p, 1f) : null);
         if (fixed) {
-            mSummary.setText(R.string.fuxi_native_note);
+            mSummary.setText(mContext.getString(R.string.fuxi_native_note) + (p.count > 1
+                    ? "\n" + mContext.getString(R.string.fuxi_native_repeat, p.count, p.gap) : ""));
             return;
         }
         StringBuilder levels = new StringBuilder();
@@ -274,7 +272,7 @@ final class FuxiPatternEditor {
     private Pattern current() {
         boolean timed = mTimed.isChecked();
         boolean variable = !timed || mAmplitudeControl;
-        if (!timed && wave >= 9) return new Pattern(wave, 100, 1, 36, 0);
+        if (!timed && wave >= 9) return new Pattern(wave, 100, count(), value(mGap), 0, value(mDelay), 0, 0, 0);
         int[] curve = null;
         if (timed && custom.isChecked()) {
             curve = new int[8];

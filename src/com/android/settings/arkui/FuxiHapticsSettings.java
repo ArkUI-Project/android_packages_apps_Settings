@@ -297,7 +297,8 @@ public final class FuxiHapticsSettings extends DashboardFragment {
             row.setEnabled(profile.enabled && (action.pkg == null || profile.apps));
             String mode = p.durationMs == 0 ? waves[p.wave - 1] : getString(R.string.fuxi_timed);
             if (p.wave >= 9) {
-                row.setSummary(mode);
+                row.setSummary(p.count == 1 ? mode : mode + " · "
+                        + getString(R.string.fuxi_native_repeat, p.count, p.gap));
                 return;
             }
             if (p.custom()) {
