@@ -44,6 +44,7 @@ final class FuxiPatternEditor {
     private final boolean mAmplitudeControl;
     private final Slider mStrength;
     private final RadioGroup mCount;
+    private final TextView countLabel;
     private final LinearLayout mRepeat;
     private final Slider mGap;
     private final Slider mDecay;
@@ -115,7 +116,7 @@ final class FuxiPatternEditor {
         mAttack = slider(mEnvelope, R.string.fuxi_attack, 0, 45);
         mRelease = slider(mEnvelope, R.string.fuxi_release, 0, 45);
         mDelay = slider(mBody, R.string.fuxi_delay, 0, 50);
-        label(mBody, R.string.fuxi_count);
+        countLabel = label(mBody, R.string.fuxi_count);
         mCount = new RadioGroup(context);
         mCount.setOrientation(LinearLayout.HORIZONTAL);
         for (int i = 1; i <= 4; i++) {
@@ -211,6 +212,14 @@ final class FuxiPatternEditor {
         for (Slider bar : new Slider[] {mStrength, mAttack, mRelease, mDecay}) {
             ((View) bar.getTag()).setVisibility(variable ? View.VISIBLE : View.GONE);
         }
+        boolean fixed = !timed && wave >= 9;
+        countLabel.setVisibility(fixed ? View.GONE : View.VISIBLE);
+        mCount.setVisibility(fixed ? View.GONE : View.VISIBLE);
+        ((View) mDelay.getTag()).setVisibility(fixed ? View.GONE : View.VISIBLE);
+        if (fixed) {
+            ((View) mStrength.getTag()).setVisibility(View.GONE);
+            mRepeat.setVisibility(View.GONE);
+        }
         boolean multi = timed && custom.isChecked();
         custom.setVisibility(timed ? View.VISIBLE : View.GONE);
         ((View) mDuration.getTag()).setVisibility(multi ? View.GONE : View.VISIBLE);
@@ -221,6 +230,10 @@ final class FuxiPatternEditor {
         }
         Pattern p = current();
         graph.bind(timed && variable ? activeProfile.compose(activeAction, p, 1f) : null);
+        if (fixed) {
+            mSummary.setText(R.string.fuxi_native_note);
+            return;
+        }
         StringBuilder levels = new StringBuilder();
         float level = mMaster * p.strength / 100f;
         for (int i = 0; i < p.count; i++) {
@@ -261,6 +274,7 @@ final class FuxiPatternEditor {
     private Pattern current() {
         boolean timed = mTimed.isChecked();
         boolean variable = !timed || mAmplitudeControl;
+        if (!timed && wave >= 9) return new Pattern(wave, 100, 1, 36, 0);
         int[] curve = null;
         if (timed && custom.isChecked()) {
             curve = new int[8];
@@ -294,6 +308,20 @@ final class FuxiPatternEditor {
             load(defaults);
         });
         mBody.addView(restore);
+        if (action.constant >= 0) {
+            MaterialButton probe = new MaterialButton(mContext);
+            probe.setText(R.string.fuxi_system_test);
+            probe.setOnClickListener(view -> {
+                if (!save.test(current())) return;
+                view.setEnabled(false);
+                // Let the system_server settings observer pick up the saved pattern.
+                view.postDelayed(() -> {
+                    view.setEnabled(true);
+                    if (view.isAttachedToWindow()) view.performHapticFeedback(action.constant);
+                }, 300);
+            });
+            mBody.addView(probe);
+        }
         ScrollView scroll = new ScrollView(mContext);
         scroll.addView(mBody);
         AlertDialog dialog = new MaterialAlertDialogBuilder(mContext).setTitle(title).setView(scroll)

@@ -41,6 +41,9 @@
         <item>Quick-fall</item>
         <item>Tick</item>
         <item>Low-tick</item>
+        <item>Back gesture · native tick</item>
+        <item>Crisp click · native</item>
+        <item>Double click · native</item>
     </string-array>
     <string-array name="fuxi_actions">
         <item>Long press</item>
@@ -111,4 +114,6 @@
     <string name="fuxi_empty">Empty slot</string>
     <string name="fuxi_replace">Replace current tuning?</string>
     <style name="FuxiHapticEditorTheme" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar" />
+    <string name="fuxi_native_note">System controls strength and duration. Custom timing replaces the hardware effect.</string>
+    <string name="fuxi_system_test">Save and test system feedback</string>
 </resources>

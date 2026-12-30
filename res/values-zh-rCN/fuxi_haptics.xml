@@ -40,6 +40,9 @@
         <item>快降</item>
         <item>刻度</item>
         <item>低频刻度</item>
+        <item>返回手势 · 原生点震</item>
+        <item>清脆单击 · 原生</item>
+        <item>清脆双击 · 原生</item>
     </string-array>
     <string-array name="fuxi_actions">
         <item>长按</item>
@@ -109,4 +112,6 @@
     <string name="fuxi_switch_profile">切换调校方案</string>
     <string name="fuxi_empty">空槽位</string>
     <string name="fuxi_replace">替换当前调校方案？</string>
+    <string name="fuxi_native_note">强度和时长由系统控制。开启自定义时长会切换为定时脉冲。</string>
+    <string name="fuxi_system_test">保存并实测系统触感</string>
 </resources>
