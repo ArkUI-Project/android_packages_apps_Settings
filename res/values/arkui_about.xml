@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_about_brand" translatable="false">ArkUI</string>
+    <string name="arkui_about_title">About</string>
+    <string name="arkui_version_title">ArkUI version</string>
+    <string name="arkui_home_android_label" translatable="false">Android</string>
+    <string name="arkui_about_system_label">Operating system</string>
+    <string name="arkui_about_lineage_base">Based on LineageOS %1$s</string>
+    <string name="arkui_about_device_category">This device</string>
+    <string name="arkui_about_system_category">System information</string>
+    <string name="arkui_about_support_category">Legal &amp; support</string>
+
+    <string name="arkui_maintainers_title">Maintainers</string>
+    <string name="arkui_maintainers_summary">ArkUI developers, maintainers and upstream contributors</string>
+    <string name="arkui_maintainers_badge">ArkUI Team</string>
+    <string name="arkui_contributors_intro">Thank you to everyone who builds, maintains and refines ArkUI.</string>
+    <string name="arkui_contributors_team_title">Development and maintenance</string>
+    <string name="arkui_contributors_upstream_title">Upstream open source</string>
+    <string name="arkui_contributor_youshen2_name" translatable="false">爅峫</string>
+    <string name="arkui_contributor_youshen2_role">youshen2 · Project maintenance, system development and interface design</string>
+    <string name="lineage_contributors_title">LineageOS contributors</string>
+    <string name="lineage_contributors_summary">LineageOS developers and contributors</string>
+</resources>

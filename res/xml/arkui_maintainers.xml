@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="arkui_maintainers_screen"
+    android:title="@string/arkui_maintainers_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="arkui_maintainers_header"
+        android:layout="@layout/arkui_maintainers_header"
+        android:selectable="false" />
+
+    <com.android.settings.deviceinfo.aboutphone.ArkuiAboutPreferenceCategory
+        android:key="arkui_contributors_team"
+        android:title="@string/arkui_contributors_team_title">
+
+        <!-- ArkUI maintainers identified from this project's Git history and MAINTAINERS.md. -->
+        <Preference
+            android:key="arkui_contributor_youshen2"
+            android:title="@string/arkui_contributor_youshen2_name"
+            android:summary="@string/arkui_contributor_youshen2_role"
+            android:selectable="false" />
+    </com.android.settings.deviceinfo.aboutphone.ArkuiAboutPreferenceCategory>
+
+    <com.android.settings.deviceinfo.aboutphone.ArkuiAboutPreferenceCategory
+        android:key="arkui_contributors_upstream"
+        android:title="@string/arkui_contributors_upstream_title">
+
+        <Preference
+            android:key="lineage_contributors"
+            android:title="@string/lineage_contributors_title"
+            android:summary="@string/lineage_contributors_summary" />
+    </com.android.settings.deviceinfo.aboutphone.ArkuiAboutPreferenceCategory>
+</PreferenceScreen>

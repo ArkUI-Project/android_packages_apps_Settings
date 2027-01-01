@@ -112,6 +112,16 @@
             android:summary="@string/wallpaper_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_wallpaper"
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.arkui.ArkuiFeaturesSettings"
+            android:icon="@drawable/ic_homepage_arkui_features"
+            android:key="top_level_arkui_features"
+            android:order="-5"
+            android:title="@string/arkui_features_title"
+            android:summary="@string/arkui_features_summary"
+            settings:highlightableMenuKey="@string/menu_key_arkui_features"
+            settings:controller="com.android.settings.arkui.ArkuiFeaturesPreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

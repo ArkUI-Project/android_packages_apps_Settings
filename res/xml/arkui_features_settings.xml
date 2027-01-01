@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="arkui_features_settings"
+    android:title="@string/arkui_features_title">
+
+    <PreferenceCategory
+        android:key="arkui_features_interface"
+        android:title="@string/arkui_features_interface_group">
+        <Preference
+            android:key="shade_panels_settings"
+            android:title="@string/shade_panels_title"
+            android:icon="@drawable/ic_settings_shade_panels"
+            android:fragment="com.android.settings.system.ShadePanelsFragment"
+            settings:controller="com.android.settings.system.ShadePanelsPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="arkui_features_personalization"
+        android:title="@string/arkui_features_personalization_group">
+        <Preference
+            android:key="arkui_personalization"
+            android:title="@string/arkui_personalization_title"
+            android:summary="@string/arkui_personalization_summary"
+            android:icon="@drawable/ic_settings_personalization"
+            android:fragment="com.android.settings.arkui.personalization.ArkuiPersonalizationSettings" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_features_title">特色功能</string>
+    <string name="arkui_features_summary">控制中心、狀態列、字體與快速設定</string>
+    <string name="arkui_features_interface_group">介面與控制中心</string>
+    <string name="arkui_features_personalization_group">個人化</string>
+
+    <string name="arkui_personalization_title">個人化</string>
+    <string name="arkui_personalization_summary">狀態列、快速設定與系統字體</string>
+    <string name="arkui_status_bar_title">狀態列</string>
+    <string name="arkui_status_bar_summary">時鐘、電池樣式與系統圖示</string>
+    <string name="arkui_fonts_title">字體</string>
+    <string name="arkui_fonts_summary">預覽並選擇系統字體</string>
+    <string name="arkui_quick_title">快速設定</string>
+    <string name="arkui_quick_summary">下拉手勢與亮度控制</string>
+    <string name="arkui_status_icons_title">系統圖示</string>
+    <string name="arkui_status_icons_summary">選擇顯示哪些狀態圖示</string>
+
+    <string name="arkui_clock_category">時鐘</string>
+    <string name="arkui_clock_position">時鐘位置</string>
+    <string name="arkui_clock_seconds">顯示秒數</string>
+    <string name="arkui_clock_seconds_summary">螢幕亮起時每秒更新時鐘</string>
+    <string name="arkui_clock_auto_hide">在主畫面隱藏時鐘</string>
+    <string name="arkui_clock_auto_hide_summary">進入應用程式後顯示時鐘</string>
+    <string name="arkui_clock_ampm">上午與下午標記</string>
+    <string name="arkui_battery_category">電池</string>
+    <string name="arkui_battery_style">電池樣式</string>
+    <string name="arkui_battery_percent">電池百分比</string>
+    <string name="arkui_status_bar_note">變更會立即生效。螢幕中央若有挖孔將保留該區域。</string>
+
+    <string name="arkui_quick_gesture_category">下拉手勢</string>
+    <string name="arkui_quick_brightness_category">亮度控制</string>
+    <string name="arkui_quick_pulldown">直接展開快速設定</string>
+    <string name="arkui_quick_brightness">顯示亮度列</string>
+    <string name="arkui_quick_brightness_position">亮度列位置</string>
+    <string name="arkui_quick_auto_brightness">自動亮度按鈕</string>
+    <string name="arkui_quick_auto_brightness_summary">在亮度列旁顯示自動亮度捷徑</string>
+
+    <string name="arkui_font_family">系統字體</string>
+    <string name="arkui_font_sample">Aa · 0123456789\n清晰呈現每一個字</string>
+    <string name="arkui_font_size_title">文字大小與字重</string>
+    <string name="arkui_font_size_summary">結合預覽調整字體大小、顯示大小與粗體文字</string>
+    <string name="arkui_font_note">預設字體仍為 Google Sans Flex。選擇後會立即更新系統介面字體；應用程式自帶字體可能維持原樣。</string>
+    <string name="arkui_personalization_save_error">無法儲存此選擇</string>
+
+    <string name="arkui_icon_clock">時鐘</string>
+    <string name="arkui_icon_wifi">Wi-Fi</string>
+    <string name="arkui_icon_mobile">行動網路</string>
+    <string name="arkui_icon_bluetooth">藍牙</string>
+    <string name="arkui_icon_alarm">鬧鐘</string>
+    <string name="arkui_icon_volume">聲音模式</string>
+    <string name="arkui_icon_zen">勿擾模式</string>
+    <string name="arkui_icon_airplane">飛航模式</string>
+    <string name="arkui_icon_location">位置資訊</string>
+    <string name="arkui_icon_rotate">旋轉鎖定</string>
+    <string name="arkui_icon_headset">耳機</string>
+    <string name="arkui_status_icon_note">這些開關僅控制圖示顯示，不會關閉對應功能。相機、麥克風與螢幕分享的隱私提示會繼續顯示。</string>
+
+    <string-array name="arkui_clock_entries">
+        <item>起始側</item>
+        <item>置中</item>
+        <item>末尾側</item>
+    </string-array>
+    <string-array name="arkui_clock_side_entries">
+        <item>起始側</item>
+        <item>末尾側</item>
+    </string-array>
+    <string-array name="arkui_ampm_entries">
+        <item>正常</item>
+        <item>縮小</item>
+        <item>隱藏</item>
+    </string-array>
+    <string-array name="arkui_battery_entries">
+        <item>橫向電池</item>
+        <item>圓環</item>
+        <item>虛線圓環</item>
+        <item>僅百分比</item>
+    </string-array>
+    <string-array name="arkui_battery_percent_entries">
+        <item>不顯示</item>
+        <item>圖示內</item>
+        <item>圖示旁</item>
+    </string-array>
+    <string-array name="arkui_pulldown_entries">
+        <item>關閉</item>
+        <item>末尾側邊緣</item>
+        <item>起始側邊緣</item>
+    </string-array>
+    <string-array name="arkui_brightness_entries">
+        <item>不顯示</item>
+        <item>展開後顯示</item>
+        <item>永遠顯示</item>
+    </string-array>
+    <string-array name="arkui_brightness_position_entries">
+        <item>頂部</item>
+        <item>底部</item>
+    </string-array>
+</resources>

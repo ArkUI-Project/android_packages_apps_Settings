@@ -58,7 +58,7 @@ open class MyDeviceInfoScreen :
         get() = R.string.my_device_info_pref_screen_purpose
 
     override val title: Int
-        get() = R.string.about_settings
+        get() = R.string.arkui_about_title
 
     override fun getSummary(context: Context): CharSequence? {
         return Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)

@@ -22,7 +22,6 @@ import android.provider.Settings
 import android.util.Log
 import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
-import com.android.systemui.Flags
 
 /**
  * The preference controller for the Settings page controlling Notifications & Quick Settings
@@ -72,28 +71,13 @@ class ShadePanelsPreferenceController(context: Context, key: String) :
 
         @AvailabilityStatus
         internal fun getDualShadeAvailability(context: Context): Int {
-            if (!Flags.sceneContainer()) {
-                Log.i(TAG, "Scene container is disabled")
+            // ArkUI supports split Control Center & Notifications in legacy shade on compact screens.
+            val smallestWidthDp = context.resources.configuration.smallestScreenWidthDp
+            if (smallestWidthDp >= MIN_LARGE_SCREEN_WIDTH_DP) {
+                Log.i(TAG, "Dual Shade toggle hidden on large screens (sw=${smallestWidthDp}dp)")
                 return CONDITIONALLY_UNAVAILABLE
             }
-
-            if (!Flags.dualShade()) {
-                Log.i(TAG, "Dual Shade is disabled")
-                return CONDITIONALLY_UNAVAILABLE
-            }
-
-            val settingEnabled =
-                context.resources.getBoolean(
-                    com.android.settingslib.R.bool.config_useDualShadeSetting
-                )
-
-            return if (settingEnabled) {
-                Log.i(TAG, "The setting is enabled")
-                AVAILABLE
-            } else {
-                Log.i(TAG, "The setting is disabled")
-                CONDITIONALLY_UNAVAILABLE
-            }
+            return AVAILABLE
         }
     }
 }

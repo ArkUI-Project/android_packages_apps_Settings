@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_about_title">关于</string>
+    <string name="arkui_version_title">ArkUI 版本</string>
+    <string name="arkui_about_system_label">操作系统</string>
+    <string name="arkui_about_lineage_base">基于 LineageOS %1$s</string>
+    <string name="arkui_about_device_category">此设备</string>
+    <string name="arkui_about_system_category">系统信息</string>
+    <string name="arkui_about_support_category">法律与支持</string>
+
+    <string name="arkui_maintainers_title">维护人员名单</string>
+    <string name="arkui_maintainers_summary">ArkUI 开发者、维护者与上游贡献者</string>
+    <string name="arkui_maintainers_badge">ArkUI 团队</string>
+    <string name="arkui_contributors_intro">感谢每一位为 ArkUI 作出贡献的人。</string>
+    <string name="arkui_contributors_team_title">开发与维护</string>
+    <string name="arkui_contributors_upstream_title">上游开源社区</string>
+    <string name="arkui_contributor_youshen2_role">youshen2 · 项目维护、系统开发与界面设计</string>
+    <string name="lineage_contributors_title">LineageOS 贡献者</string>
+    <string name="lineage_contributors_summary">LineageOS 的开发者与贡献者</string>
+</resources>
