@@ -1,4 +1,5 @@
 /*
+ * Modified by the ArkUI Project in 2026 for the Android 17 port.
  * Copyright (C) 2018 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,7 +48,6 @@ import androidx.window.embedding.ActivityEmbeddingController;
 import com.android.settings.R;
 import com.android.settings.activityembedding.ActivityEmbeddingRulesController;
 import com.android.settings.activityembedding.ActivityEmbeddingUtils;
-import com.android.settings.core.RoundCornerPreferenceAdapter;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.overlay.FeatureFactory;
@@ -251,6 +251,9 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             Bundle savedInstanceState) {
         RecyclerView recyclerView = super.onCreateRecyclerView(inflater, parent,
                 savedInstanceState);
+        // The enclosing NestedScrollView coordinates flings with the homepage sheet.
+        recyclerView.setNestedScrollingEnabled(false);
+        recyclerView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         recyclerView.setVerticalScrollBarEnabled(false);
         recyclerView.setHorizontalScrollBarEnabled(false);
 
@@ -343,7 +346,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             return mHighlightMixin.onCreateAdapter(this, preferenceScreen, mScrollNeeded);
         }
 
-        return new RoundCornerPreferenceAdapter(preferenceScreen);
+        return new ArkuiHomepagePreferenceAdapter(preferenceScreen);
     }
 
     @Override

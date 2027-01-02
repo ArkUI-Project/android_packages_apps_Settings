@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_desktop_title">主畫面</string>
+    <string name="arkui_desktop_stacked_recents">堆疊最近使用的應用程式</string>
+    <string name="arkui_desktop_stacked_recents_summary">左右滑動重疊的卡片以切換應用程式</string>
+    <string name="arkui_desktop_swipe_unavailable">開啟小窗即可使用這個手勢</string>
+    <string name="arkui_motion_swipe_targets">上滑分割畫面與小窗提示</string>
+    <string name="arkui_motion_swipe_target_start">提示出現距離</string>
+    <string name="arkui_motion_swipe_target_start_summary">上滑距離達到螢幕高度的這個比例時，開始顯示兩個提示</string>
+    <string name="arkui_motion_swipe_target_range">提示展開距離</string>
+    <string name="arkui_motion_swipe_target_range_summary">提示從出現到完全展開所需的額外上滑距離，按螢幕高度計算</string>
+    <string name="arkui_motion_swipe_target_fade">提示淡出時間</string>
+    <string name="arkui_motion_swipe_target_fade_summary">放開手指回到主畫面時，兩個提示淡出所需的時間</string>
+    <string name="arkui_motion_stack">堆疊最近使用的應用程式</string>
+    <string name="arkui_motion_stack_spacing">卡片間距</string>
+    <string name="arkui_motion_stack_spacing_summary">後方卡片露出的總寬度占卡片寬度的比例</string>
+    <string name="arkui_motion_stack_scale_step">每層卡片縮小幅度</string>
+    <string name="arkui_motion_stack_scale_step_summary" formatted="false">每往後一層縮小的比例，25‰ 等於 2.5%</string>
+    <string name="arkui_desktop_summary">堆疊最近使用的應用程式、上滑分割畫面與小窗</string>
+    <string name="arkui_desktop_reset">還原預設設定</string>
+    <string name="arkui_desktop_unavailable">無法更新主畫面設定</string>
+</resources>

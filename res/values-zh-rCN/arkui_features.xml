@@ -3,7 +3,7 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="arkui_features_title">特色功能</string>
-    <string name="arkui_features_summary">控制中心、状态栏、字体与快捷设置</string>
+    <string name="arkui_features_summary">小窗、侧边栏、快捷轮盘和个性化</string>
     <string name="arkui_features_interface_group">界面与控制中心</string>
     <string name="arkui_features_personalization_group">个性化</string>
 

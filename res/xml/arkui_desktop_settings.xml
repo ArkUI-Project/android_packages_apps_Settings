@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="arkui_desktop_screen"
+    android:title="@string/arkui_desktop_title">
+
+    <SwitchPreferenceCompat
+        android:key="pref_stacked_recents"
+        android:title="@string/arkui_desktop_stacked_recents"
+        android:summary="@string/arkui_desktop_stacked_recents_summary"
+        android:persistent="false" />
+
+    <PreferenceCategory android:key="stack_options"
+        android:dependency="pref_stacked_recents"
+        android:title="@string/arkui_motion_stack">
+        <com.android.settingslib.widget.SliderPreference
+            android:key="pref_motion_stack_spacing"
+            android:title="@string/arkui_motion_stack_spacing"
+            android:summary="@string/arkui_motion_stack_spacing_summary"
+            android:persistent="false" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="pref_motion_stack_scale_step"
+            android:title="@string/arkui_motion_stack_scale_step"
+            android:summary="@string/arkui_motion_stack_scale_step_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <SwitchPreferenceCompat
+        android:key="arkui_small_window_swipe_up"
+        android:title="@string/arkui_small_window_swipe_up"
+        android:summary="@string/arkui_small_window_swipe_up_summary"
+        android:persistent="false" />
+
+    <PreferenceCategory android:key="swipe_options"
+        android:dependency="arkui_small_window_swipe_up"
+        android:title="@string/arkui_motion_swipe_targets">
+        <com.android.settingslib.widget.SliderPreference
+            android:key="pref_motion_swipe_target_start"
+            android:title="@string/arkui_motion_swipe_target_start"
+            android:summary="@string/arkui_motion_swipe_target_start_summary"
+            android:persistent="false" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="pref_motion_swipe_target_range"
+            android:title="@string/arkui_motion_swipe_target_range"
+            android:summary="@string/arkui_motion_swipe_target_range_summary"
+            android:persistent="false" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="pref_motion_swipe_target_fade"
+            android:title="@string/arkui_motion_swipe_target_fade"
+            android:summary="@string/arkui_motion_swipe_target_fade_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <Preference android:key="reset_recents_preferences"
+        android:title="@string/arkui_desktop_reset" />
+</PreferenceScreen>

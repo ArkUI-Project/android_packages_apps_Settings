@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_desktop_title">Home screen</string>
+    <string name="arkui_desktop_stacked_recents">Stacked recent apps</string>
+    <string name="arkui_desktop_stacked_recents_summary">Swipe through overlapping app cards in recent apps</string>
+    <string name="arkui_desktop_swipe_unavailable">Turn on Small windows to use this gesture</string>
+    <string name="arkui_motion_swipe_targets">Swipe-up split screen and small window targets</string>
+    <string name="arkui_motion_swipe_target_start">Target appearance threshold</string>
+    <string name="arkui_motion_swipe_target_start_summary">Upward swipe distance as a percentage of screen height before the targets appear</string>
+    <string name="arkui_motion_swipe_target_range">Target reveal distance</string>
+    <string name="arkui_motion_swipe_target_range_summary">Additional swipe distance as a percentage of screen height to reveal the targets fully</string>
+    <string name="arkui_motion_swipe_target_fade">Target fade duration</string>
+    <string name="arkui_motion_swipe_target_fade_summary">Time to fade the targets after releasing to home. The app returns immediately</string>
+    <string name="arkui_motion_stack">Stacked recent apps</string>
+    <string name="arkui_motion_stack_spacing">Card spread</string>
+    <string name="arkui_motion_stack_spacing_summary">Maximum exposed width of rear cards as a percentage of card width</string>
+    <string name="arkui_motion_stack_scale_step">Card scale step</string>
+    <string name="arkui_motion_stack_scale_step_summary" formatted="false">Scale reduction per layer. 25‰ equals 2.5%</string>
+    <string name="arkui_desktop_summary">Stacked recents, swipe up for split screen or small windows</string>
+    <string name="arkui_desktop_reset">Restore defaults</string>
+    <string name="arkui_desktop_unavailable">Could not update launcher settings</string>
+</resources>

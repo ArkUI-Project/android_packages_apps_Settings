@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by the ArkUI Project in 2026 for the Android 17 port. -->
+<!-- Copyright (C) 2026 The ArkUI Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_more_settings_title">更多設定</string>
+    <string name="arkui_wallpaper_style_title">桌布與風格</string>
+</resources>
