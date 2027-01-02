@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_ad_sdk_title">Ad library guard</string>
+    <string name="arkui_ad_sdk_summary">Keep ad libraries inside apps from starting</string>
+    <string name="arkui_ad_sdk_enable">Use ad library guard</string>
+    <string name="arkui_ad_sdk_intro">Many apps contain advertising libraries that start together with the app. The system tells the app that they aren\'t available, so they don\'t start or request ads.</string>
+    <string name="arkui_ad_sdk_blocked">Kept from starting</string>
+    <string name="arkui_ad_sdk_blocked_none">None yet</string>
+    <string name="arkui_ad_sdk_excluded_intro">Turn on an app below to let its advertising libraries start as usual.</string>
+    <string name="arkui_ad_sdk_pangle">Pangle</string>
+    <string name="arkui_ad_sdk_tencent">Tencent Ads</string>
+    <string name="arkui_ad_sdk_admob">Google AdMob</string>
+    <string name="arkui_ad_sdk_unity">Unity Ads</string>
+    <string name="arkui_ad_sdk_note">Changes apply when an app is started the next time. Works with Pangle, Tencent Ads, Google AdMob and Unity Ads if the app contains them in a known form. Ads that an app shows by itself or on web pages stay. Rewards for watching ads aren\'t available. If an app misbehaves, turn it on under Excluded apps.</string>
+</resources>
