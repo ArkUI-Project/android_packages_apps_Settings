@@ -9,6 +9,9 @@
 
     <string name="arkui_personalization_title">Personalization</string>
     <string name="arkui_personalization_summary">Status bar, quick settings and system fonts</string>
+    <string name="arkui_advanced_material_title">Advanced material</string>
+    <string name="arkui_advanced_material_summary">Apply optical refraction, specular edge lighting and rich glass shading to system blur surfaces</string>
+    <string name="arkui_advanced_material_keywords">advanced material, blur, glass, frost, refraction, texture</string>
     <string name="arkui_status_bar_title">Status bar</string>
     <string name="arkui_status_bar_summary">Clock, battery style and system icons</string>
     <string name="arkui_fonts_title">Fonts</string>

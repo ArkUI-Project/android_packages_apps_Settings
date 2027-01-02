@@ -9,6 +9,9 @@
 
     <string name="arkui_personalization_title">个性化</string>
     <string name="arkui_personalization_summary">状态栏、快捷设置与系统字体</string>
+    <string name="arkui_advanced_material_title">高级材质</string>
+    <string name="arkui_advanced_material_summary">为系统模糊界面启用光学折射、高光边缘与细腻玻璃质感</string>
+    <string name="arkui_advanced_material_keywords">高级材质, 模糊, 毛玻璃, 玻璃, 材质, 折射</string>
     <string name="arkui_status_bar_title">状态栏</string>
     <string name="arkui_status_bar_summary">时钟、电池样式与系统图标</string>
     <string name="arkui_fonts_title">字体</string>

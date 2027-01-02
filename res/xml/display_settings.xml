@@ -110,6 +110,14 @@
             settings:controller="com.android.settings.display.DarkUIPreferenceController"
             settings:keywords="@string/keywords_dark_ui_mode"/>
 
+        <SwitchPreferenceCompat
+            android:key="arkui_display_advanced_material"
+            android:title="@string/arkui_advanced_material_title"
+            android:summary="@string/arkui_advanced_material_summary"
+            android:persistent="false"
+            settings:searchable="false"
+            settings:controller="com.android.settings.arkui.personalization.ArkuiAdvancedMaterialPreferenceController" />
+
         <Preference
             android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
             android:key="text_reading_options"
