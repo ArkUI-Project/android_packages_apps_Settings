@@ -5,6 +5,11 @@
     android:key="arkui_desktop_screen"
     android:title="@string/arkui_desktop_title">
 
+    <ListPreference
+        android:key="pref_standard_desktop"
+        android:title="@string/arkui_desktop_mode"
+        android:persistent="false" />
+
     <SwitchPreferenceCompat
         android:key="pref_show_ask_ai"
         android:title="@string/arkui_desktop_ask_ai"

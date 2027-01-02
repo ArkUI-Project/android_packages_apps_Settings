@@ -5,7 +5,13 @@
 
 package com.android.settings.arkui;
 
+import static android.provider.Settings.System.ARKUI_STATUS_BAR_FOLLOW;
+
 import android.app.settings.SettingsEnums;
+import android.os.UserManager;
+import android.provider.Settings;
+
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
@@ -28,6 +34,16 @@ public class ArkuiFeaturesSettings extends DashboardFragment {
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.arkui_features_settings;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        SwitchPreferenceCompat follow = findPreference(ARKUI_STATUS_BAR_FOLLOW);
+        follow.setVisible(!requireContext().getSystemService(UserManager.class).isManagedProfile());
+        follow.setChecked(Settings.System.getInt(getContentResolver(), ARKUI_STATUS_BAR_FOLLOW, 0) == 1);
+        follow.setOnPreferenceChangeListener((preference, value) -> Settings.System.putInt(
+                getContentResolver(), ARKUI_STATUS_BAR_FOLLOW, (Boolean) value ? 1 : 0));
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =

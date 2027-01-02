@@ -43,6 +43,21 @@
                 android:targetPackage="org.arkui.wheel"
                 android:targetClass="org.arkui.wheel.WheelSettingsActivity" />
         </Preference>
+        <Preference
+            android:key="arkui_game_settings"
+            android:title="@string/arkui_game_title"
+            android:summary="@string/arkui_game_summary"
+            android:icon="@drawable/ic_settings_game"
+            settings:controller="com.android.settings.arkui.GamePreferenceController">
+            <intent android:action="org.arkui.game.SETTINGS"
+                android:targetPackage="org.arkui.game"
+                android:targetClass="org.arkui.game.GameActivity" />
+        </Preference>
+        <SwitchPreferenceCompat
+            android:key="arkui_status_bar_follow"
+            android:title="@string/arkui_status_bar_follow_title"
+            android:summary="@string/arkui_status_bar_follow_summary"
+            android:persistent="false" />
     </PreferenceCategory>
 
     <PreferenceCategory android:key="arkui_features_intelligence"

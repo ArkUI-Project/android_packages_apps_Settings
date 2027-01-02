@@ -21,4 +21,11 @@
     <string name="arkui_desktop_summary">堆叠后台、上滑分屏与小窗</string>
     <string name="arkui_desktop_reset">恢复默认设置</string>
     <string name="arkui_desktop_unavailable">无法更新桌面设置</string>
+    <string name="arkui_desktop_mode">桌面模式</string>
+    <string name="arkui_desktop_standard">标准模式</string>
+    <string name="arkui_desktop_drawer_mode">抽屉模式</string>
+    <string name="arkui_desktop_standard_summary">所有应用显示在桌面或文件夹中，新安装的应用自动添加到桌面。</string>
+    <string name="arkui_desktop_drawer_mode_summary">上滑查看全部应用，桌面保留常用应用。</string>
+    <string name="arkui_status_bar_follow_title">状态栏跟随</string>
+    <string name="arkui_status_bar_follow_summary">打开、关闭或切换应用时，状态栏跟随应用窗口一起移动。</string>
 </resources>

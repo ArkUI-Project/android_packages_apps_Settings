@@ -18,6 +18,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
 
@@ -36,6 +37,7 @@ import java.util.concurrent.Executor;
 @SearchIndexable
 public final class ArkuiDesktopSettings extends DashboardFragment {
     private static final String TAG = "ArkuiDesktopSettings";
+    private static final String STANDARD = "pref_standard_desktop";
     private static final String ASK_AI = "pref_show_ask_ai";
     private static final String STACKED = "pref_stacked_recents";
     private static final String RESET = "reset_recents_preferences";
@@ -66,6 +68,12 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
             request(RESET, null, null);
             return true;
         });
+        ListPreference mode = findPreference(STANDARD);
+        mode.setEntries(new CharSequence[] {getString(R.string.arkui_desktop_standard),
+                getString(R.string.arkui_desktop_drawer_mode)});
+        mode.setEntryValues(new CharSequence[] {"standard", "drawer"});
+        mode.setOnPreferenceChangeListener((row, value) ->
+                onLauncherChange(row, "standard".equals(value)));
         findPreference(ASK_AI).setOnPreferenceChangeListener(this::onLauncherChange);
         findPreference(STACKED).setOnPreferenceChangeListener(this::onLauncherChange);
         findPreference(ARKUI_SMALL_WINDOW_SWIPE_UP).setOnPreferenceChangeListener(
@@ -125,6 +133,12 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
 
     private void bind(Bundle prefs) {
         getPreferenceScreen().setEnabled(true);
+        ListPreference mode = findPreference(STANDARD);
+        mode.setVisible(prefs.containsKey(STANDARD));
+        boolean standard = prefs.getBoolean(STANDARD, false);
+        mode.setValue(standard ? "standard" : "drawer");
+        mode.setSummary(standard ? R.string.arkui_desktop_standard_summary
+                : R.string.arkui_desktop_drawer_mode_summary);
         SwitchPreferenceCompat askAi = findPreference(ASK_AI);
         askAi.setVisible(prefs.containsKey(ASK_AI));
         askAi.setChecked(prefs.getBoolean(ASK_AI, true));
@@ -141,7 +155,7 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
         swipe.setChecked(Settings.System.getInt(requireContext().getContentResolver(),
                 ARKUI_SMALL_WINDOW_SWIPE_UP, 1) != 0);
         for (String key : prefs.keySet()) {
-            if (STACKED.equals(key) || ASK_AI.equals(key)) continue;
+            if (STACKED.equals(key) || ASK_AI.equals(key) || STANDARD.equals(key)) continue;
             SliderPreference row = findPreference(key);
             if (row == null) continue;
             Bundle spec = prefs.getBundle(key);
