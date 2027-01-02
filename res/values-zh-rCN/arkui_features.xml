@@ -3,7 +3,7 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="arkui_features_title">特色功能</string>
-    <string name="arkui_features_summary">小窗、侧边栏、快捷轮盘和个性化</string>
+    <string name="arkui_features_summary">ArkAI、主动智能、识屏、小窗与快捷手势</string>
     <string name="arkui_features_interface_group">界面与控制中心</string>
     <string name="arkui_features_personalization_group">个性化</string>
 
@@ -100,4 +100,5 @@
         <item>顶部</item>
         <item>底部</item>
     </string-array>
+    <string name="arkui_features_intelligence_group">主动智能</string>
 </resources>

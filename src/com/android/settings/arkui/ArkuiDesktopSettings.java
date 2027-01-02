@@ -36,6 +36,7 @@ import java.util.concurrent.Executor;
 @SearchIndexable
 public final class ArkuiDesktopSettings extends DashboardFragment {
     private static final String TAG = "ArkuiDesktopSettings";
+    private static final String ASK_AI = "pref_show_ask_ai";
     private static final String STACKED = "pref_stacked_recents";
     private static final String RESET = "reset_recents_preferences";
     private static final String LAUNCHER = "com.android.launcher3";
@@ -65,6 +66,7 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
             request(RESET, null, null);
             return true;
         });
+        findPreference(ASK_AI).setOnPreferenceChangeListener(this::onLauncherChange);
         findPreference(STACKED).setOnPreferenceChangeListener(this::onLauncherChange);
         findPreference(ARKUI_SMALL_WINDOW_SWIPE_UP).setOnPreferenceChangeListener(
                 (pref, enabled) -> Settings.System.putInt(requireContext().getContentResolver(),
@@ -93,7 +95,8 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
     }
 
     private void request(String method, String key, Bundle args) {
-        final ContentResolver resolver = requireContext().getContentResolver();
+        final Context context = requireContext().getApplicationContext();
+        final ContentResolver resolver = context.getContentResolver();
         final int generation = ++mGeneration;
         WORKER.execute(() -> {
             try {
@@ -101,6 +104,9 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
                 if (prefs == null) throw new IllegalStateException("No launcher preferences");
                 if (RESET.equals(method)) {
                     Settings.System.putInt(resolver, ARKUI_SMALL_WINDOW_SWIPE_UP, 1);
+                }
+                if (prefs.containsKey(ASK_AI) && !AssistantPreferenceController.isSupported(context)) {
+                    prefs.remove(ASK_AI);
                 }
                 ThreadUtils.postOnMainThread(() -> {
                     if (isAdded() && getView() != null && generation == mGeneration) bind(prefs);
@@ -119,6 +125,9 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
 
     private void bind(Bundle prefs) {
         getPreferenceScreen().setEnabled(true);
+        SwitchPreferenceCompat askAi = findPreference(ASK_AI);
+        askAi.setVisible(prefs.containsKey(ASK_AI));
+        askAi.setChecked(prefs.getBoolean(ASK_AI, true));
         SwitchPreferenceCompat stacked = findPreference(STACKED);
         stacked.setChecked(prefs.getBoolean(STACKED, true));
         SwitchPreferenceCompat swipe = findPreference(ARKUI_SMALL_WINDOW_SWIPE_UP);
@@ -132,7 +141,7 @@ public final class ArkuiDesktopSettings extends DashboardFragment {
         swipe.setChecked(Settings.System.getInt(requireContext().getContentResolver(),
                 ARKUI_SMALL_WINDOW_SWIPE_UP, 1) != 0);
         for (String key : prefs.keySet()) {
-            if (STACKED.equals(key)) continue;
+            if (STACKED.equals(key) || ASK_AI.equals(key)) continue;
             SliderPreference row = findPreference(key);
             if (row == null) continue;
             Bundle spec = prefs.getBundle(key);

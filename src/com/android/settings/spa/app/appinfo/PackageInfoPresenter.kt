@@ -28,6 +28,7 @@ import android.util.Log
 import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.Composable
 import com.android.settings.Utils
+import com.android.settings.arkui.AssistantPreferenceController
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
 import com.android.settings.spa.app.startUninstallActivity
@@ -152,7 +153,11 @@ class PackageInfoPresenter(
     fun startUninstallActivity(forAllUsers: Boolean = false) {
         logAction(SettingsEnums.ACTION_SETTINGS_UNINSTALL_APP)
         requireAuthAndExecute {
-            context.startUninstallActivity(packageName, userHandle, forAllUsers)
+            if (packageName == AssistantPreferenceController.PACKAGE && !forAllUsers) {
+                context.startActivityAsUser(AssistantPreferenceController.removalIntent(), userHandle)
+            } else {
+                context.startUninstallActivity(packageName, userHandle, forAllUsers)
+            }
         }
     }
 

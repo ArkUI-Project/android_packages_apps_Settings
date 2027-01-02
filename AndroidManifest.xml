@@ -6312,5 +6312,17 @@
 
         <!-- This is the longest AndroidManifest.xml ever. -->
 
+        <activity android:name="Settings$ArkuiIntelligenceSettingsActivity"
+            android:label="@string/arkui_intelligence_title" android:exported="true">
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.arkui.intelligence.ArkuiIntelligenceSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_arkui_features" />
+        </activity>
+        <activity android:name="Settings$ArkuiSmsCodeSettingsActivity"
+            android:label="@string/arkui_sms_code_title" android:exported="true">
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.arkui.intelligence.ArkuiSmsCodeSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_arkui_features" />
+        </activity>
     </application>
 </manifest>

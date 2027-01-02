@@ -12,7 +12,7 @@ import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
-/** Settings hub for ArkUI special features (control center layout and personalization). */
+/** Settings hub for ArkUI special features. */
 @SearchIndexable
 public class ArkuiFeaturesSettings extends DashboardFragment {
     @Override

@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.arkui.AssistantPreferenceController
 import com.android.settings.Utils
 import com.android.settings.utils.HsuUtils
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
@@ -48,7 +49,9 @@ class AppDisableButton(
 
     @Composable
     fun getActionButton(app: ApplicationInfo): ActionButton? {
-        if (!app.isSystemApp) return null
+        if (!app.isSystemApp ||
+            (app.enabled && app.packageName == AssistantPreferenceController.PACKAGE)
+        ) return null
 
         return when {
             app.enabled && !app.isDisabledUntilUsed -> {

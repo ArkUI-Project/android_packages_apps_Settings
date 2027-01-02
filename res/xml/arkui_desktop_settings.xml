@@ -6,6 +6,12 @@
     android:title="@string/arkui_desktop_title">
 
     <SwitchPreferenceCompat
+        android:key="pref_show_ask_ai"
+        android:title="@string/arkui_desktop_ask_ai"
+        android:summary="@string/arkui_desktop_ask_ai_summary"
+        android:persistent="false" />
+
+    <SwitchPreferenceCompat
         android:key="pref_stacked_recents"
         android:title="@string/arkui_desktop_stacked_recents"
         android:summary="@string/arkui_desktop_stacked_recents_summary"

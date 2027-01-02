@@ -22,6 +22,7 @@ import android.content.pm.ApplicationInfo
 import android.os.UserHandle
 import android.os.UserManager
 import androidx.compose.runtime.Composable
+import com.android.settings.arkui.AssistantPreferenceController
 import com.android.settings.utils.HsuUtils
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -43,7 +44,8 @@ class AppUninstallButton(private val packageInfoPresenter: PackageInfoPresenter)
 
     @Composable
     fun getActionButton(app: ApplicationInfo): ActionButton? {
-        if (app.isSystemApp || app.isInstantApp) return null
+        val canRemoveAssistant = app.enabled && app.packageName == AssistantPreferenceController.PACKAGE
+        if ((app.isSystemApp && !canRemoveAssistant) || app.isInstantApp) return null
         return uninstallButton(app)
     }
 

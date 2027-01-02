@@ -53,6 +53,7 @@ import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+import com.android.settings.arkui.AssistantPreferenceController;
 import com.android.settings.SettingsActivity;
 import com.android.settings.Utils;
 import com.android.settings.applications.ApplicationFeatureProvider;
@@ -244,6 +245,13 @@ public class AppButtonsPreferenceController extends BasePreferenceController imp
                         SettingsEnums.ACTION_SETTINGS_UNINSTALL_DEVICE_ADMIN,
                         getPackageNameForMetric());
                 mFragment.startActivityForResult(uninstallDaIntent, mRequestRemoveDeviceAdmin);
+                return;
+            }
+            if (mAppEntry.info.enabled && AssistantPreferenceController.PACKAGE.equals(packageName)) {
+                if (!showAdminSupportDialogIfRestricted(packageName)) {
+                    requireAuthAndExecute(() -> mActivity.startActivityAsUser(
+                            AssistantPreferenceController.removalIntent(), UserHandle.of(mUserId)));
+                }
                 return;
             }
             if (!showAdminSupportDialogIfRestricted(packageName)
@@ -446,7 +454,8 @@ public class AppButtonsPreferenceController extends BasePreferenceController imp
     void updateUninstallButton() {
         final boolean isBundled = (mAppEntry.info.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
         boolean enabled = true;
-        if (isBundled) {
+        if (isBundled && !(mAppEntry.info.enabled
+                && AssistantPreferenceController.PACKAGE.equals(mPackageName))) {
             enabled = handleDisableable();
         } else {
             if ((mPackageInfo.applicationInfo.flags & ApplicationInfo.FLAG_INSTALLED) == 0

@@ -3,7 +3,7 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="arkui_features_title">Special features</string>
-    <string name="arkui_features_summary">Small windows, sidebar, quick wheel and personalization</string>
+    <string name="arkui_features_summary">ArkAI, proactive suggestions, screen recognition, small windows and gestures</string>
     <string name="arkui_features_interface_group">Interface &amp; control center</string>
     <string name="arkui_features_personalization_group">Personalization</string>
 
@@ -124,4 +124,5 @@
         <item>Top</item>
         <item>Bottom</item>
     </string-array>
+    <string name="arkui_features_intelligence_group">Intelligence</string>
 </resources>
