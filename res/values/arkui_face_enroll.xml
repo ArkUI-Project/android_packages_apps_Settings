@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ArkUI-Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- AOSP leaves these texts of the face enrollment empty for each vendor to fill in. -->
+<resources>
+    <string name="arkui_face_enroll_info_title">Good to know</string>
+    <string name="arkui_face_enroll_info_glasses">Take off sunglasses and masks while you set up. Ordinary glasses are fine.</string>
+    <string name="arkui_face_enroll_info_looking">Looking at your phone can unlock it even when you don\u2019t mean to. Someone else can also unlock it by holding it up to your face.</string>
+    <string name="arkui_face_enroll_info_gaze">Your eyes have to be open to unlock the phone. You can change this in the Face Unlock settings.</string>
+    <string name="arkui_face_enroll_info_less_secure">Face Unlock is less secure than a strong password or PIN. Someone who looks a lot like you, such as a twin or sibling, may be able to unlock your phone.</string>
+    <string name="arkui_face_enroll_how_title">How it works</string>
+    <string name="arkui_face_enroll_how_message">The front camera captures your face and creates a face model that is used to check that it\u2019s you. The model is stored encrypted in the secure area of this phone. Apps can\u2019t read it.</string>
+    <string name="arkui_face_enroll_control_title">You\u2019re in control</string>
+    <string name="arkui_face_enroll_control_message">You can delete your face model or turn off Face Unlock at any time in Settings. The model stays on this phone until you delete it.</string>
+    <string name="arkui_face_enroll_consent_glasses">Sunglasses and masks have to come off during setup. Ordinary glasses are fine.</string>
+    <string name="arkui_face_enroll_consent_looking">Looking at the phone can unlock it even when your child doesn\u2019t mean to. Someone else can also unlock it by holding it up to your child\u2019s face.</string>
+    <string name="arkui_face_enroll_consent_gaze">Your child\u2019s eyes have to be open to unlock the phone. This can be changed in the Face Unlock settings.</string>
+    <string name="arkui_face_enroll_consent_less_secure">Face Unlock is less secure than a strong password or PIN. Someone who looks a lot like your child, such as a twin or sibling, may be able to unlock the phone.</string>
+    <string name="arkui_face_enroll_consent_how_message">The front camera captures your child\u2019s face and creates a face model that is used to check that it\u2019s them. The model is stored encrypted in the secure area of this phone. Apps can\u2019t read it.</string>
+    <string name="arkui_face_enroll_consent_control_title">You and your child are in control</string>
+    <string name="arkui_face_enroll_consent_control_message">You or your child can delete the face model or turn off Face Unlock at any time in Settings. The model stays on this phone until it is deleted.</string>
+    <string name="arkui_face_enroll_accessibility_expanded">Turn this on if your vision or the movement of your head is limited. Setup then asks for less movement.</string>
+    <string name="arkui_face_enroll_education_message">Hold the phone at eye level, about 30 cm away, and keep your face inside the circle at the top of the screen. Choose a place with even light.</string>
+    <string name="arkui_face_enroll_education_message_accessibility">Hold the phone at eye level, about 30 cm away. Hints for adjusting its position are read out during setup.</string>
+    <string name="arkui_face_enroll_settings_gaze">Require eyes to be open</string>
+    <string name="arkui_face_enroll_settings_gaze_details">To unlock the phone, your eyes have to be open</string>
+</resources>

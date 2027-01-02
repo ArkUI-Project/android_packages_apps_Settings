@@ -300,6 +300,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         }
     }
 
+    /** Every row of the home page is part of a card, also one that another app adds. */
+    @Override
+    protected PreferenceGroup getGroupForUngroupedTile(PreferenceScreen screen) {
+        final PreferenceGroup first = screen.findPreference("top_level_account_category");
+        return first != null ? first : screen;
+    }
+
     @Override
     protected boolean shouldForceRoundedIcon() {
         return getContext().getResources()

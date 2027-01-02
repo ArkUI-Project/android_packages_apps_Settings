@@ -50,7 +50,7 @@ open class ColorModeScreen :
         get() = KEY
 
     override val title: Int
-        get() = R.string.color_mode_title
+        get() = R.string.arkui_color_mode_title
 
     override val keywords
         get() = R.string.keywords_color_mode

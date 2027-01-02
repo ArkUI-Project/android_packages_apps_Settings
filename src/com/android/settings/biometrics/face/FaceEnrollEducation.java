@@ -95,8 +95,8 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
                 @Override
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                     final int descriptionRes = isChecked
-                            ? R.string.security_settings_face_enroll_education_message_accessibility
-                            : R.string.security_settings_face_enroll_education_message;
+                            ? R.string.arkui_face_enroll_education_message_accessibility
+                            : R.string.arkui_face_enroll_education_message;
                     setDescriptionText(descriptionRes);
 
                     if (isChecked) {
@@ -150,7 +150,7 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
         setContentView(R.layout.face_enroll_education);
 
         setTitle(R.string.security_settings_face_enroll_education_title);
-        setDescriptionText(R.string.security_settings_face_enroll_education_message);
+        setDescriptionText(R.string.arkui_face_enroll_education_message);
 
         mFaceManager = Utils.getFaceManagerOrNull(this);
 

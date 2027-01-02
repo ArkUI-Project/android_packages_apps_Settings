@@ -25,6 +25,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.Resources;
 import android.database.ContentObserver;
+import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
 import android.hardware.display.ColorDisplayManager;
 import android.net.Uri;
@@ -34,6 +35,7 @@ import android.os.Looper;
 import android.provider.Settings.Secure;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -158,6 +160,14 @@ public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
     void addViewPager(LayoutPreference preview) {
         final ArrayList<Integer> tmpviewPagerList = getViewPagerResource();
         mViewPager = preview.findViewById(R.id.viewpager);
+        final float corner = getResources().getDimension(R.dimen.arkui_preview_corner_radius);
+        mViewPager.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), corner);
+            }
+        });
+        mViewPager.setClipToOutline(true);
 
         mViewPagerImages = new View[3];
         for (int idx = 0; idx < tmpviewPagerList.size(); idx++) {

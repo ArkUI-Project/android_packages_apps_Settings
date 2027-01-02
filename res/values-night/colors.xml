@@ -99,5 +99,8 @@
 
     <!-- Keyboard a11y input dialog -->
     <color name="input_dialog_slider_progress">@android:color/system_on_primary_container_dark</color>
+
+    <color name="arkui_home_android_card">@android:color/system_accent3_700</color>
+    <color name="arkui_home_on_android_card">@android:color/system_accent3_100</color>
 </resources>
 

@@ -23,9 +23,12 @@ import static android.hardware.biometrics.BiometricFaceConstants.FEATURE_REQUIRE
 
 import android.app.settings.SettingsEnums;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Surface;
 import android.view.View;
 import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
@@ -52,7 +55,16 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
     private static final boolean DEBUG = false;
     private static final String TAG_FACE_PREVIEW = "tag_preview";
 
+    /** A hint has to be reported for this long before it is shown. */
+    private static final long HINT_SETTLE_MS = 300;
+    /** A hint stays for at least this long, so that it can be read. */
+    private static final long HINT_HOLD_MS = 1200;
+
     private TextView mErrorText;
+    private String mShownHint = "";
+    private String mPendingHint = "";
+    private long mPendingHintSince;
+    private long mShownHintSince;
     private Interpolator mLinearOutSlowInInterpolator;
     private FaceEnrollPreviewFragment mPreviewFragment;
 
@@ -99,6 +111,16 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
         }
         setContentView(R.layout.face_enroll_enrolling);
         setHeaderText(R.string.security_settings_face_enroll_repeat_title);
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT) {
+            // The title is below the circle, which takes the place next to the camera.
+            final View header = findViewById(
+                    com.google.android.setupdesign.R.id.sud_layout_header);
+            if (header != null) {
+                header.setVisibility(View.GONE);
+            }
+        } else {
+            findViewById(R.id.arkui_face_enroll_title).setVisibility(View.GONE);
+        }
         mErrorText = findViewById(R.id.error_text);
         mLinearOutSlowInInterpolator = AnimationUtils.loadInterpolator(
                 this, android.R.interpolator.linear_out_slow_in);
@@ -155,6 +177,13 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
         mPreviewFragment.setListener(mListener);
     }
 
+    /** The preview view is laid out and the face HAL may draw on it. */
+    void onPreviewSurfaceReady(Surface surface) {
+        if (mSidecar instanceof FaceEnrollSidecar) {
+            ((FaceEnrollSidecar) mSidecar).setPreviewSurface(surface);
+        }
+    }
+
     @Override
     protected Intent getFinishIntent() {
         return new Intent(this, FaceEnrollFinish.class);
@@ -182,9 +211,7 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
 
     @Override
     public void onEnrollmentHelp(int helpMsgId, CharSequence helpString) {
-        if (!TextUtils.isEmpty(helpString)) {
-            showError(helpString);
-        }
+        updateHint(TextUtils.isEmpty(helpString) ? "" : helpString.toString());
         mPreviewFragment.onEnrollmentHelp(helpMsgId, helpString);
     }
 
@@ -210,9 +237,6 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
         }
         mPreviewFragment.onEnrollmentProgressChange(steps, remaining);
 
-        // TODO: Update the actual animation
-        showError("Steps: " + steps + " Remaining: " + remaining);
-
         // TODO: Have this match any animations that UX comes up with
         if (remaining == 0) {
             // Force the reload of the FaceEnroll slice in case a user has enrolled,
@@ -220,6 +244,27 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             getApplicationContext().getContentResolver().notifyChange(
                     CustomSliceRegistry.FACE_ENROLL_SLICE_URI, null);
             launchFinish(mToken);
+        }
+    }
+
+    /** The face service judges about 25 frames per second: only show what lasts. */
+    private void updateHint(String hint) {
+        final long now = SystemClock.elapsedRealtime();
+        if (!hint.equals(mPendingHint)) {
+            mPendingHint = hint;
+            mPendingHintSince = now;
+        }
+        if (hint.equals(mShownHint) || now - mPendingHintSince < HINT_SETTLE_MS
+                || now - mShownHintSince < HINT_HOLD_MS) {
+            return;
+        }
+        mShownHint = hint;
+        mShownHintSince = now;
+        if (hint.isEmpty()) {
+            mErrorText.animate().cancel();
+            mErrorText.setVisibility(View.INVISIBLE);
+        } else {
+            showError(hint);
         }
     }
 

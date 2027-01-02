@@ -22,50 +22,62 @@
     android:layout_height="match_parent"
     style="?attr/face_layout_theme">
 
+    <!-- The circle comes first, right below the camera: who looks at the circle looks at the camera. -->
     <LinearLayout
         style="@style/SudContentFrame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:paddingTop="0dp"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:clipToPadding="false"
         android:clipChildren="false">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
+        <com.android.settings.biometrics.face.FaceSquareFrameLayout
+            android:layout_width="@dimen/arkui_face_enroll_circle_size"
+            android:layout_height="@dimen/arkui_face_enroll_circle_size"
+            android:layout_marginTop="@dimen/arkui_face_enroll_circle_margin_top"
+            android:layout_gravity="center_horizontal">
 
-            <com.android.settings.biometrics.face.FaceSquareFrameLayout
+            <com.android.settings.biometrics.face.FaceSquareTextureView
+                android:id="@+id/texture_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1">
+                android:contentDescription="@null" />
 
-                <com.android.settings.biometrics.face.FaceSquareTextureView
-                    android:id="@+id/texture_view"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@null" />
+            <ImageView
+                android:id="@+id/circle_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null" />
 
-                <ImageView
-                    android:id="@+id/circle_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+        </com.android.settings.biometrics.face.FaceSquareFrameLayout>
 
-            </com.android.settings.biometrics.face.FaceSquareFrameLayout>
+        <TextView
+            android:id="@+id/arkui_face_enroll_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:accessibilityHeading="true"
+            android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+            android:gravity="center_horizontal"
+            android:text="@string/security_settings_face_enroll_repeat_title"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="24sp" />
 
-            <TextView
-                style="@style/TextAppearance.ErrorText"
-                android:id="@+id/error_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal|bottom"
-                android:accessibilityLiveRegion="polite"
-                android:gravity="center"
-                android:visibility="invisible"/>
-
-        </LinearLayout>
+        <!-- Hints of the face service about the position; they are no errors. -->
+        <TextView
+            android:id="@+id/error_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="@*android:string/config_bodyFontFamily"
+            android:gravity="center_horizontal"
+            android:minLines="2"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="18sp"
+            android:visibility="invisible" />
 
     </LinearLayout>
 

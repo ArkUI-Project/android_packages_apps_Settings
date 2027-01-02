@@ -4,7 +4,7 @@
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="?android:attr/colorControlHighlight"
     android:paddingStart="16dp" android:paddingEnd="16dp">
-    <item android:start="16dp" android:end="16dp" android:top="1dp" android:bottom="1dp">
+    <item android:start="16dp" android:end="16dp">
         <shape>
             <solid android:color="@color/settingslib_materialColorSurfaceBright"/>
             <corners android:topLeftRadius="28dp" android:bottomLeftRadius="4dp"

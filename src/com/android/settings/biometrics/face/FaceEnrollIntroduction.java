@@ -366,41 +366,41 @@ public class FaceEnrollIntroduction extends BiometricEnrollIntroduction {
 
     @StringRes
     protected int getInfoMessageGlasses() {
-        return R.string.security_settings_face_enroll_introduction_info_glasses;
+        return R.string.arkui_face_enroll_info_glasses;
     }
 
     @StringRes
     protected int getInfoMessageLooking() {
         return isPrivateProfile()
                 ? R.string.private_space_face_enroll_introduction_info_looking
-                : R.string.security_settings_face_enroll_introduction_info_looking;
+                : R.string.arkui_face_enroll_info_looking;
     }
 
     @StringRes
     protected int getInfoMessageRequireEyes() {
-        return R.string.security_settings_face_enroll_introduction_info_gaze;
+        return R.string.arkui_face_enroll_info_gaze;
     }
 
     @StringRes
     protected int getHowMessage() {
-        return R.string.security_settings_face_enroll_introduction_how_message;
+        return R.string.arkui_face_enroll_how_message;
     }
 
     @StringRes
     protected int getInControlTitle() {
-        return R.string.security_settings_face_enroll_introduction_control_title;
+        return R.string.arkui_face_enroll_control_title;
     }
 
     @StringRes
     protected int getInControlMessage() {
-        return R.string.security_settings_face_enroll_introduction_control_message;
+        return R.string.arkui_face_enroll_control_message;
     }
 
     @StringRes
     protected int getLessSecureMessage() {
         return isPrivateProfile()
                 ? R.string.private_space_face_enroll_introduction_info_less_secure
-                : R.string.security_settings_face_enroll_introduction_info_less_secure;
+                : R.string.arkui_face_enroll_info_less_secure;
 
     }
 

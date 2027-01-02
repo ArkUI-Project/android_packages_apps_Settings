@@ -102,7 +102,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/arkui_home_android_label"
                 android:textSize="16sp"
-                android:textColor="@color/settingslib_materialColorOnTertiaryContainer"/>
+                android:textColor="@color/arkui_home_on_android_card"/>
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -114,12 +114,12 @@
                     android:layout_weight="1"
                     android:textSize="38sp"
                     android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/settingslib_materialColorOnTertiaryContainer"/>
+                    android:textColor="@color/arkui_home_on_android_card"/>
                 <ImageView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@drawable/ic_android"
-                    android:tint="@color/settingslib_materialColorOnTertiaryContainer"
+                    android:tint="@color/arkui_home_on_android_card"
                     android:alpha="0.3"
                     android:importantForAccessibility="no"/>
             </LinearLayout>

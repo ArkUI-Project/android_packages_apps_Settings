@@ -25,7 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public final class AdSkipExcludedAppsFragment extends SettingsPreferenceFragment {
+public class AdSkipExcludedAppsFragment extends SettingsPreferenceFragment {
     private record App(String name, CharSequence label, Drawable icon) { }
     private int mGeneration;
 
@@ -44,7 +44,7 @@ public final class AdSkipExcludedAppsFragment extends SettingsPreferenceFragment
         ThreadUtils.postOnBackgroundThread(() -> {
             PackageManager pm = context.getPackageManager();
             Set<String> names = new HashSet<>();
-            Set<String> excluded = AdSkipSettings.excluded(context);
+            Set<String> excluded = excluded(context);
             List<App> apps = new ArrayList<>();
             for (var activity : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN)
                     .addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
@@ -60,7 +60,7 @@ public final class AdSkipExcludedAppsFragment extends SettingsPreferenceFragment
                 if (!isAdded() || mGeneration != generation) return;
                 getPreferenceScreen().removeAll();
                 Preference intro = new Preference(context);
-                intro.setTitle(R.string.arkui_ad_skip_excluded_intro);
+                intro.setTitle(intro());
                 intro.setSelectable(false);
                 getPreferenceScreen().addPreference(intro);
                 for (App app : apps) {
@@ -71,7 +71,7 @@ public final class AdSkipExcludedAppsFragment extends SettingsPreferenceFragment
                     row.setPersistent(false);
                     row.setChecked(excluded.contains(app.name()));
                     row.setOnPreferenceChangeListener((preference, value) -> {
-                        AdSkipSettings.setExcluded(context, app.name(), (Boolean) value);
+                        setExcluded(context, app.name(), (Boolean) value);
                         return true;
                     });
                     getPreferenceScreen().addPreference(row);
@@ -81,4 +81,12 @@ public final class AdSkipExcludedAppsFragment extends SettingsPreferenceFragment
     }
 
     @Override public void onPause() { ++mGeneration; super.onPause(); }
+
+    protected Set<String> excluded(Context context) { return AdSkipSettings.excluded(context); }
+
+    protected void setExcluded(Context context, String packageName, boolean excluded) {
+        AdSkipSettings.setExcluded(context, packageName, excluded);
+    }
+
+    protected int intro() { return R.string.arkui_ad_skip_excluded_intro; }
 }

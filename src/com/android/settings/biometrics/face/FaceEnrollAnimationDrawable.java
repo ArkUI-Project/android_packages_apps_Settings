@@ -19,32 +19,26 @@ package com.android.settings.biometrics.face;
 import android.animation.TimeAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.PixelFormat;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 
 /**
- * A drawable containing the circle cutout as well as the animations.
+ * A drawable containing the animations around the circular camera preview.
  */
 public class FaceEnrollAnimationDrawable extends Drawable
         implements BiometricEnrollSidecar.Listener {
 
     // Tune this parameter so the UI looks nice - and so that we don't have to draw the animations
     // outside our bounds. A fraction of each rotating dot should be overlapping the camera preview.
-    private static final int BORDER_BOUNDS = 20;
+    static final int BORDER_BOUNDS = 20;
 
     private final Context mContext;
     private final ParticleCollection.Listener mListener;
     private Rect mBounds;
-    private final Paint mSquarePaint;
-    private final Paint mCircleCutoutPaint;
 
     private ParticleCollection mParticleCollection;
 
@@ -64,15 +58,6 @@ public class FaceEnrollAnimationDrawable extends Drawable
     public FaceEnrollAnimationDrawable(Context context, ParticleCollection.Listener listener) {
         mContext = context;
         mListener = listener;
-
-        mSquarePaint = new Paint();
-        mSquarePaint.setColor(Color.WHITE);
-        mSquarePaint.setAntiAlias(true);
-
-        mCircleCutoutPaint = new Paint();
-        mCircleCutoutPaint.setColor(Color.TRANSPARENT);
-        mCircleCutoutPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        mCircleCutoutPaint.setAntiAlias(true);
     }
 
     @Override
@@ -112,13 +97,6 @@ public class FaceEnrollAnimationDrawable extends Drawable
             return;
         }
         canvas.save();
-
-        // Draw a rectangle covering the whole view
-        canvas.drawRect(0, 0, mBounds.width(), mBounds.height(), mSquarePaint);
-
-        // Clear a circle in the middle for the camera preview
-        canvas.drawCircle(mBounds.exactCenterX(), mBounds.exactCenterY(),
-                mBounds.height() / 2 - BORDER_BOUNDS, mCircleCutoutPaint);
 
         // Draw the animation
         mParticleCollection.draw(canvas);

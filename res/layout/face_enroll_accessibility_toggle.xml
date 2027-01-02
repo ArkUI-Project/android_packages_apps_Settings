@@ -46,7 +46,7 @@
         android:layout_below="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/security_settings_face_enroll_introduction_accessibility_expanded"
+        android:text="@string/arkui_face_enroll_accessibility_expanded"
         android:textSize="14sp"
         android:letterSpacing="0"
         android:minHeight="20dp"
