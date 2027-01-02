@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_system_bar_motion_title">System bars and keyboard</string>
+    <string name="arkui_system_bar_motion_summary">Keyboard height, keyboard bar and gesture handle</string>
+    <string name="arkui_system_bar_motion_intro">The gesture handle appears as apps open, close, and switch, then fades away.</string>
+    <string name="arkui_navigation_bar_follow_title">Gesture handle follows apps</string>
+    <string name="arkui_navigation_bar_follow_summary">Show only during app animations, then fade without reserving screen space. Swipe gestures remain available.</string>
+    <string name="arkui_navigation_bar_follow_requires_gestures">Available with gesture navigation</string>
+    <string name="arkui_navigation_bar_fade_title">Handle fade duration</string>
+    <string name="arkui_navigation_bar_fade_value">%1$d ms</string>
+    <string name="arkui_hide_ime_bar_title">Hide keyboard bottom bar</string>
+    <string name="arkui_hide_ime_bar_summary">Remove the system strip below the keyboard, including the dismiss and switch buttons. Swipe back to dismiss the keyboard.</string>
+    <string name="arkui_ime_bar_height_title">Keyboard lift</string>
+    <string name="arkui_ime_bar_height_value">%1$d dp</string>
+    <string name="arkui_ime_bar_height_hint">Adjust the height of the keyboard bar in gesture navigation. The default is 64 dp.</string>
+    <string name="arkui_features_tools_group">Convenience tools</string>
+</resources>

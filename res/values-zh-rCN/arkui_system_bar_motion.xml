@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_system_bar_motion_title">系统栏与输入法</string>
+    <string name="arkui_system_bar_motion_summary">输入法抬高、隐藏底栏和小白条跟随</string>
+    <string name="arkui_system_bar_motion_intro">小白条在打开、关闭或切换应用的动画中出现，动画结束后缓缓隐藏。</string>
+    <string name="arkui_navigation_bar_follow_title">小白条跟随</string>
+    <string name="arkui_navigation_bar_follow_summary">仅在应用动画中显示，结束后渐隐，不占屏幕空间。上滑与返回手势仍可使用。</string>
+    <string name="arkui_navigation_bar_follow_requires_gestures">使用手势导航时可开启</string>
+    <string name="arkui_navigation_bar_fade_title">小白条渐隐时长</string>
+    <string name="arkui_navigation_bar_fade_value">%1$d 毫秒</string>
+    <string name="arkui_hide_ime_bar_title">隐藏输入法底栏</string>
+    <string name="arkui_hide_ime_bar_summary">移除键盘下方的系统底栏，包括收起和切换按钮。仍可使用返回手势收起键盘。</string>
+    <string name="arkui_ime_bar_height_title">输入法抬高</string>
+    <string name="arkui_ime_bar_height_value">%1$d dp</string>
+    <string name="arkui_ime_bar_height_hint">调节手势导航下的键盘底栏高度。默认高度为 64 dp。</string>
+    <string name="arkui_features_tools_group">便捷工具</string>
+</resources>
