@@ -108,6 +108,15 @@
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:key="top_level_depth_wallpaper"
+            android:order="-49"
+            android:fragment="com.android.settings.arkui.depth.ArkuiDepthWallpaperSettings"
+            android:title="@string/arkui_depth_title"
+            android:summary="@string/arkui_depth_summary"
+            android:icon="@drawable/ic_homepage_wallpaper"
+            settings:highlightableMenuKey="@string/menu_key_wallpaper" />
+
+        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
             android:icon="@drawable/ic_homepage_notification"
             android:key="top_level_notifications"

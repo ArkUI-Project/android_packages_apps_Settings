@@ -83,6 +83,7 @@ import java.util.Objects;
  * Top-level Settings activity
  */
 public class Settings extends SettingsActivity {
+    public static class ArkuiDepthWallpaperSettingsActivity extends SettingsActivity { /* empty */ }
     public static class ArkuiIntelligenceSettingsActivity extends SettingsActivity { /* empty */ }
     public static class ArkuiSmsCodeSettingsActivity extends SettingsActivity { /* empty */ }
 

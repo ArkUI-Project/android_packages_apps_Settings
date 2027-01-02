@@ -1,0 +1,14 @@
+// Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["packages_apps_Settings_license"],
+}
+
+android_test {
+    name: "ArkDepthWallpaperTests",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    instrumentation_for: "Settings",
+    platform_apis: true,
+    static_libs: ["androidx.test.runner", "androidx.test.ext.junit", "junit"],
+    test_suites: ["device-tests"],
+}

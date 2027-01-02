@@ -230,6 +230,7 @@ public class SettingsGateway {
      */
     public static final String[] ENTRY_FRAGMENTS = {
             com.android.settings.arkui.ArkuiDesktopSettings.class.getName(),
+            com.android.settings.arkui.depth.ArkuiDepthWallpaperSettings.class.getName(),
             com.android.settings.arkui.intelligence.ArkuiIntelligenceSettings.class.getName(),
             com.android.settings.arkui.intelligence.ArkuiSmsCodeSettings.class.getName(),
             com.android.settings.arkui.ArkuiSmallWindowSettings.class.getName(),
