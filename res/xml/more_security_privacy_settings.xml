@@ -21,6 +21,28 @@
     android:key="more_security_privacy_settings"
     android:title="@string/more_security_privacy_settings">
 
+    <Preference android:key="arkui_duress_password"
+        android:title="@string/arkui_duress_title"
+        android:summary="@string/arkui_duress_summary"
+        android:icon="@drawable/ic_settings_security_filled"
+        android:fragment="com.android.settings.arkui.security.DuressPasswordSettings"
+        settings:controller="com.android.settings.arkui.security.DuressPasswordPreferenceController" />
+
+    <Preference android:key="arkui_privacy_password"
+        android:title="@string/arkui_privacy_password_title"
+        android:summary="@string/arkui_privacy_password_summary"
+        android:icon="@drawable/ic_settings_privacy_filled"
+        android:fragment="com.android.settings.arkui.privacy.PrivacyPasswordSettings"
+        settings:controller="com.android.settings.arkui.privacy.PrivacyPasswordPreferenceController" />
+
+    <Preference
+        android:key="arkui_app_lock"
+        android:title="@string/arkui_app_lock_title"
+        android:summary="@string/arkui_app_lock_summary"
+        android:icon="@drawable/ic_settings_security_filled"
+        android:fragment="com.android.settings.arkui.applock.AppLockSettings"
+        settings:controller="com.android.settings.arkui.applock.AppLockPreferenceController" />
+
     <!-- work profile security section. See also: security_advanced_settings.xml and
     privacy_advanced_settings.xml. That page also has these same entries.
      The order is -10 to make sure it is always at the top. -->
