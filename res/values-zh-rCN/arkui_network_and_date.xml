@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_clock_date">时钟旁的日期</string>
+    <string name="arkui_traffic_category">实时网速</string>
+    <string name="arkui_traffic_mode">显示内容</string>
+    <string name="arkui_traffic_position">网速位置</string>
+    <string name="arkui_traffic_auto_hide">空闲时隐藏</string>
+    <string name="arkui_traffic_auto_hide_summary">仅在传输数据时显示网速</string>
+    <string name="arkui_traffic_hide_arrows">隐藏方向箭头</string>
+    <string name="arkui_traffic_units">网速单位</string>
+    <string-array name="arkui_traffic_position_entries">
+        <item>起始侧</item>
+        <item>居中</item>
+        <item>末尾侧</item>
+    </string-array>
+    <string-array name="arkui_traffic_side_entries">
+        <item>起始侧</item>
+        <item>末尾侧</item>
+    </string-array>
+    <string-array name="arkui_date_entries">
+        <item>不显示</item>
+        <item>星期</item>
+        <item>简短日期</item>
+    </string-array>
+    <string-array name="arkui_traffic_mode_entries">
+        <item>关闭</item>
+        <item>上传</item>
+        <item>下载</item>
+        <item>上传与下载</item>
+    </string-array>
+    <string-array name="arkui_traffic_units_entries">
+        <item>kb/s</item>
+        <item>Mb/s</item>
+        <item>KB/s</item>
+        <item>MB/s</item>
+        <item>自动</item>
+    </string-array>
+</resources>

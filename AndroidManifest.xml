@@ -16,6 +16,7 @@
         android:name="com.android.settings.USE_BIOMETRIC_PROVIDER"
         android:protectionLevel="signature|privileged"/>
 
+    <uses-permission android:name="android.permission.MANAGE_APP_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_NETWORK_SCORES" />
     <uses-permission android:name="android.permission.WRITE_MEDIA_STORAGE" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
@@ -6320,7 +6321,100 @@
             </intent-filter>
         </service>
 
+        <service android:name=".arkui.adskip.AdSkipService"
+            android:label="@string/arkui_ad_skip_title"
+            android:process=":adskip" android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/arkui_ad_skip_service" />
+        </service>
+
         <!-- This is the longest AndroidManifest.xml ever. -->
+
+        <activity android:name="Settings$ArkuiMotionSensorSettingsActivity"
+            android:label="@string/arkui_motion_sensor_title" android:exported="true">
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.arkui.ArkuiMotionSensorSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="@string/menu_key_privacy" />
+        </activity>
+
+        <activity android:name=".Settings$PrivacyPasswordSettingsActivity"
+            android:label="@string/arkui_privacy_password_title" android:exported="true">
+            <intent-filter>
+                <action android:name="org.arkui.settings.PRIVACY_PASSWORD" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.arkui.privacy.PrivacyPasswordSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="@string/menu_key_security" />
+        </activity>
+        <activity android:name=".arkui.privacy.PrivacyPasswordActivity"
+            android:label="@string/arkui_privacy_password_title" android:exported="true"
+            android:theme="@style/GlifV4Theme.DayNight"
+            android:windowSoftInputMode="stateVisible|adjustResize"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="org.arkui.settings.CONFIRM_PRIVACY_PASSWORD" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".Settings$AppLockSettingsActivity"
+            android:label="@string/arkui_app_lock_title" android:exported="true">
+            <intent-filter>
+                <action android:name="org.arkui.settings.APP_LOCK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.arkui.applock.AppLockSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="@string/menu_key_security" />
+        </activity>
+        <activity android:name=".arkui.applock.AppLockConfirmActivity"
+            android:label="@string/arkui_app_lock_title" android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Settings.Expressive.NoActionBar"
+            android:taskAffinity="com.android.settings.applock"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale" />
+
+        <activity android:name=".Settings$AppTwinsActivity"
+            android:label="@string/app_twins_title" android:exported="true">
+            <intent-filter>
+                <action android:name="org.arkui.settings.APP_TWINS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.arkui.twins.AppTwinsSettings" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="@string/menu_key_arkui_features" />
+        </activity>
+        <activity android:name=".arkui.twins.AppTwinLaunchActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="true" android:excludeFromRecents="true" />
+        <activity android:name=".arkui.twins.AppTwinShareActivity"
+            android:label="@string/app_twin_share" android:exported="true"
+            android:theme="@style/Theme.Settings" android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".arkui.twins.AppTwinReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
 
         <activity android:name="Settings$ArkuiDepthWallpaperSettingsActivity"
             android:label="@string/arkui_depth_title" android:exported="true">

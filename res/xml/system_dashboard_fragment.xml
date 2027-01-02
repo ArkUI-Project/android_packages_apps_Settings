@@ -74,6 +74,24 @@
             settings:controller="com.android.settings.inputmethod.KeyboardPreferenceController"/>
 
         <Preference
+            android:key="arkui_voice_input"
+            android:title="@string/arkui_voice_input_title"
+            android:summary="@string/arkui_voice_input_summary"
+            android:icon="@drawable/ic_settings_voice_input"
+            settings:controller="com.android.settings.arkui.VoiceInputPreferenceController">
+            <intent android:action="org.arkui.assistant.VOICE_INPUT_SETTINGS"
+                android:targetPackage="org.arkui.assistant"
+                android:targetClass="org.arkui.assistant.VoiceInputSettingsActivity" />
+        </Preference>
+
+        <Preference
+            android:key="arkui_system_bar_motion"
+            android:title="@string/arkui_system_bar_motion_title"
+            android:summary="@string/arkui_system_bar_motion_summary"
+            android:icon="@drawable/ic_settings_system_bar_motion"
+            android:fragment="com.android.settings.arkui.ArkuiSystemBarMotionSettings" />
+
+        <Preference
             android:key="trackpad_settings"
             android:title="@string/trackpad_mouse_settings"
             android:summary="@string/trackpad_settings_summary"

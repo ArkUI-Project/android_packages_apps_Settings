@@ -44,6 +44,13 @@
                 android:targetClass="org.arkui.wheel.WheelSettingsActivity" />
         </Preference>
         <Preference
+            android:key="arkui_app_twins"
+            android:title="@string/app_twins_title"
+            android:summary="@string/app_twins_summary"
+            android:icon="@drawable/ic_settings_app_twins"
+            android:fragment="com.android.settings.arkui.twins.AppTwinsSettings"
+            settings:controller="com.android.settings.arkui.twins.AppTwinsPreferenceController" />
+        <Preference
             android:key="arkui_game_settings"
             android:title="@string/arkui_game_title"
             android:summary="@string/arkui_game_summary"
@@ -53,6 +60,12 @@
                 android:targetPackage="org.arkui.game"
                 android:targetClass="org.arkui.game.GameActivity" />
         </Preference>
+        <Preference
+            android:key="arkui_system_bar_motion"
+            android:title="@string/arkui_system_bar_motion_title"
+            android:summary="@string/arkui_system_bar_motion_summary"
+            android:icon="@drawable/ic_settings_system_bar_motion"
+            android:fragment="com.android.settings.arkui.ArkuiSystemBarMotionSettings" />
         <SwitchPreferenceCompat
             android:key="arkui_status_bar_follow"
             android:title="@string/arkui_status_bar_follow_title"
@@ -62,6 +75,17 @@
 
     <PreferenceCategory android:key="arkui_features_intelligence"
         android:title="@string/arkui_features_intelligence_group">
+        <Preference
+            android:key="arkui_voice_input"
+            android:title="@string/arkui_voice_input_title"
+            android:summary="@string/arkui_voice_input_summary"
+            android:icon="@drawable/ic_settings_voice_input"
+            settings:controller="com.android.settings.arkui.VoiceInputPreferenceController">
+            <intent android:action="org.arkui.assistant.VOICE_INPUT_SETTINGS"
+                android:targetPackage="org.arkui.assistant"
+                android:targetClass="org.arkui.assistant.VoiceInputSettingsActivity" />
+        </Preference>
+
         <Preference android:key="arkui_assistant"
             android:title="@string/arkui_assistant_title"
             android:summary="@string/arkui_assistant_summary"
@@ -86,6 +110,69 @@
                 android:targetPackage="org.arkui.recognition"
                 android:targetClass="org.arkui.recognition.RecognitionSettingsActivity" />
         </Preference>
+        <Preference android:key="arkui_lyrics"
+            android:title="@string/arkui_lyrics_title"
+            android:summary="@string/arkui_lyrics_summary"
+            android:icon="@drawable/ic_settings_system_bar_motion"
+            android:fragment="com.android.settings.arkui.intelligence.ArkuiLyricsSettings" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:key="arkui_features_privacy"
+        android:title="@string/arkui_features_privacy_group">
+        <Preference
+            android:key="arkui_motion_sensor"
+            android:title="@string/arkui_motion_sensor_title"
+            android:summary="@string/arkui_motion_sensor_summary"
+            android:icon="@drawable/ic_arkui_motion_sensor"
+            android:fragment="com.android.settings.arkui.ArkuiMotionSensorSettings" />
+        <Preference android:key="arkui_compatibility"
+            android:title="@string/arkui_compatibility_title"
+            android:summary="@string/arkui_compatibility_summary"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:fragment="com.android.settings.arkui.ArkuiCompatibilitySettings" />
+        <Preference android:key="arkui_duress_password"
+            android:title="@string/arkui_duress_title"
+            android:summary="@string/arkui_duress_summary"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:fragment="com.android.settings.arkui.security.DuressPasswordSettings"
+            settings:controller="com.android.settings.arkui.security.DuressPasswordPreferenceController" />
+        <Preference android:key="arkui_privacy_password"
+            android:title="@string/arkui_privacy_password_title"
+            android:summary="@string/arkui_privacy_password_summary"
+            android:icon="@drawable/ic_settings_privacy_filled"
+            android:fragment="com.android.settings.arkui.privacy.PrivacyPasswordSettings"
+            settings:controller="com.android.settings.arkui.privacy.PrivacyPasswordPreferenceController" />
+        <Preference
+            android:key="arkui_app_lock"
+            android:title="@string/arkui_app_lock_title"
+            android:summary="@string/arkui_app_lock_summary"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:fragment="com.android.settings.arkui.applock.AppLockSettings"
+            settings:controller="com.android.settings.arkui.applock.AppLockPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:key="arkui_features_tools"
+        android:title="@string/arkui_features_tools_group">
+        <Preference android:key="arkui_mistouch_protection"
+            android:title="@string/arkui_mistouch_title"
+            android:summary="@string/arkui_mistouch_summary"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:fragment="com.android.settings.arkui.MistouchProtectionSettings" />
+        <Preference android:key="arkui_nfc_contactless_payment"
+            android:title="@string/arkui_nfc_payment_title"
+            android:summary="@string/arkui_nfc_payment_summary"
+            android:icon="@drawable/ic_settings_nfc_payment"
+            android:fragment="com.android.settings.arkui.ContactlessPaymentSettings" />
+        <Preference android:key="arkui_smart_pixels"
+            android:title="@string/arkui_smart_pixels_title"
+            android:summary="@string/arkui_smart_pixels_summary"
+            android:icon="@drawable/ic_settings_smart_pixels"
+            android:fragment="com.android.settings.arkui.SmartPixelsSettingsFragment" />
+        <Preference android:key="arkui_ad_skip"
+            android:title="@string/arkui_ad_skip_title"
+            android:summary="@string/arkui_ad_skip_summary"
+            android:icon="@drawable/ic_settings_ad_skip"
+            android:fragment="com.android.settings.arkui.adskip.AdSkipSettingsFragment" />
     </PreferenceCategory>
 
     <PreferenceCategory

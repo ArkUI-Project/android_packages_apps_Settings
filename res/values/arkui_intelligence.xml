@@ -32,4 +32,22 @@
     <string name="arkui_sms_code_duration">Suggestion validity</string>
     <string name="arkui_sms_code_clear">Clear copied code automatically</string>
     <string name="arkui_sms_code_clear_summary">Clear it after 2 minutes if the clipboard still contains that copied code. Other copied content is kept.</string>
+    <string name="arkui_intelligence_ms">%1$d ms</string>
+    <string name="arkui_intelligence_dp">%1$d dp</string>
+    <string name="arkui_intelligence_sp">%1$d sp</string>
+    <string name="arkui_lyrics_title">Dynamic bar</string>
+    <string name="arkui_lyrics_summary">Lyrics and Bluetooth headset connections</string>
+    <string name="arkui_lyrics_enable">Show the dynamic bar</string>
+    <string name="arkui_lyrics_intro">Show synced lyrics in the status bar. A newly connected headset temporarily takes priority over lyrics. Calls and recording indicators stay visible.</string>
+    <string name="arkui_lyrics_playback">Playback</string>
+    <string name="arkui_lyrics_fallback">Show media title when lyrics are unavailable</string>
+    <string name="arkui_lyrics_fallback_summary">Also supports players that send each lyric line as the Bluetooth media title.</string>
+    <string name="arkui_lyrics_offset">Lyric timing offset</string>
+    <string name="arkui_lyrics_appearance">Appearance</string>
+    <string name="arkui_lyrics_marquee">Scroll long lyrics</string>
+    <string name="arkui_lyrics_animate">Animate lyric changes</string>
+    <string name="arkui_lyrics_width">Maximum lyric width</string>
+    <string name="arkui_lyrics_text_size">Lyric text size</string>
+    <string name="arkui_lyrics_attribution">Adapted from AviumLyricBarCore © 2026 The AviumUI Project (Apache 2.0). ArkUI native rendering and local timing © 2026 The ArkUI Project. Lyrics are provided by the player; rights remain with their authors and providers.</string>
+    <string name="arkui_headset_chip">Show Bluetooth headset connections</string>
 </resources>

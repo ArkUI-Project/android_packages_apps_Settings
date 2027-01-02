@@ -56,11 +56,11 @@ abstract class IntelligenceSettingsFragment extends SettingsPreferenceFragment {
             if (row instanceof SliderPreference slider) {
                 slider.setMin(option.min());
                 slider.setMax(option.max());
-                slider.setSliderIncrement(1);
+                slider.setSliderIncrement(option == LYRICS_OFFSET ? 100 : 1);
                 slider.setShowSliderValue(true);
                 slider.setUpdatesContinuously(false);
                 slider.setSliderContentDescription(row.getTitle());
-                slider.setLabelFormater(value -> format(Math.round(value)));
+                slider.setLabelFormater(value -> format(option, Math.round(value)));
             }
         }
         final ListPreference music = findPreference(MUSIC_APP);
@@ -101,7 +101,7 @@ abstract class IntelligenceSettingsFragment extends SettingsPreferenceFragment {
             if (row == null) continue;
             final int value = option.read(resolver, user);
             if (row instanceof TwoStatePreference toggle) toggle.setChecked(value != 0);
-            else if (row instanceof SliderPreference slider) { slider.setValue(value); slider.setSummary(format(value)); }
+            else if (row instanceof SliderPreference slider) { slider.setValue(value); slider.setSummary(format(option, value)); }
             row.setEnabled(option == master() || enabled);
         }
         final ListPreference music = findPreference(MUSIC_APP);
@@ -132,7 +132,10 @@ abstract class IntelligenceSettingsFragment extends SettingsPreferenceFragment {
             });
         });
     }
-    private String format(int value) {
-        return getString(R.string.arkui_intelligence_seconds, value);
+    private String format(Option option, int value) {
+        return getString(option == LYRICS_OFFSET ? R.string.arkui_intelligence_ms
+                : option == LYRICS_WIDTH ? R.string.arkui_intelligence_dp
+                : option == LYRICS_TEXT_SIZE ? R.string.arkui_intelligence_sp
+                : R.string.arkui_intelligence_seconds, value);
     }
 }

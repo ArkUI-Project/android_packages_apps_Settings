@@ -195,33 +195,14 @@
         android:key="top_level_security_privacy_category"
         android:layout="@layout/settingslib_expressive_untitled_preference_category">
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.arkui.ArkuiSecurityPrivacySettings"
             android:icon="@drawable/ic_settings_safety_center_filled"
             android:key="top_level_safety_center"
             android:order="-50"
-            android:title="@string/safety_center_title"
+            android:title="@string/arkui_security_privacy_title"
             android:summary="@string/safety_center_summary"
             settings:highlightableMenuKey="@string/menu_key_safety_center"
-            settings:controller="com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController"/>
-
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.security.SecuritySettings"
-            android:icon="@drawable/ic_settings_security_filled"
-            android:key="top_level_security"
-            android:order="-40"
-            android:title="@string/security_settings_title"
-            android:summary="@string/security_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_security"
-            settings:controller="com.android.settings.security.TopLevelSecurityEntryPreferenceController"/>
-
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.privacy.PrivacyDashboardFragment"
-            android:icon="@drawable/ic_settings_privacy_filled"
-            android:key="top_level_privacy"
-            android:order="-30"
-            android:title="@string/privacy_dashboard_title"
-            android:summary="@string/privacy_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_privacy"
-            settings:controller="com.android.settings.privacy.TopLevelPrivacyEntryPreferenceController"/>
+            settings:controller="com.android.settings.arkui.ArkuiSecurityPrivacyPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.location.LocationSettings"

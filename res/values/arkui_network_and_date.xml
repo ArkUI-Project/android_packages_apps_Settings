@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_clock_date">Date beside the clock</string>
+    <string name="arkui_traffic_category">Network speed</string>
+    <string name="arkui_traffic_mode">Traffic display</string>
+    <string name="arkui_traffic_position">Network speed position</string>
+    <string name="arkui_traffic_auto_hide">Hide when idle</string>
+    <string name="arkui_traffic_auto_hide_summary">Only show network speed while data is being transferred</string>
+    <string name="arkui_traffic_hide_arrows">Hide direction arrows</string>
+    <string name="arkui_traffic_units">Speed units</string>
+    <string-array name="arkui_four_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="arkui_five_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="arkui_traffic_position_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="arkui_traffic_side_values" translatable="false">
+        <item>0</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="arkui_traffic_position_entries">
+        <item>Start</item>
+        <item>Center</item>
+        <item>End</item>
+    </string-array>
+    <string-array name="arkui_traffic_side_entries">
+        <item>Start</item>
+        <item>End</item>
+    </string-array>
+    <string-array name="arkui_date_entries">
+        <item>Hidden</item>
+        <item>Day of week</item>
+        <item>Short date</item>
+    </string-array>
+    <string-array name="arkui_traffic_mode_entries">
+        <item>Off</item>
+        <item>Upload</item>
+        <item>Download</item>
+        <item>Upload and download</item>
+    </string-array>
+    <string-array name="arkui_traffic_units_entries">
+        <item>kb/s</item>
+        <item>Mb/s</item>
+        <item>KB/s</item>
+        <item>MB/s</item>
+        <item>Automatic</item>
+    </string-array>
+</resources>

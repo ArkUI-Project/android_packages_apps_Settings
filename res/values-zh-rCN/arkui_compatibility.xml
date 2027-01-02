@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_compatibility_title">高级兼容性</string>
+    <string name="arkui_capture_category">屏幕截取</string>
+    <string name="arkui_install_category">应用安装</string>
+    <string name="arkui_block_capture_detection_title">屏蔽截图检测</string>
+    <string name="arkui_block_capture_detection_summary">不向应用发送 Android 系统截图回调。应用仍可能采用其他检测方式。</string>
+    <string name="arkui_downgrade_title">允许应用降级</string>
+    <string name="arkui_downgrade_summary">无需卸载即可覆盖安装普通应用的旧版本，对所有用户生效。旧版本可能无法读取新版本创建的数据。</string>
+    <string name="arkui_compatibility_owner_note">仅设备主用户可以修改对所有用户生效的全局兼容性选项。</string>
+    <string name="arkui_compatibility_summary">截图回调与普通应用降级</string>
+</resources>

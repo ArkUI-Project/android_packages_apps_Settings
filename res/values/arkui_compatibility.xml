@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The ArkUI Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="arkui_compatibility_title">Advanced compatibility</string>
+    <string name="arkui_capture_category">Screen capture</string>
+    <string name="arkui_install_category">App installation</string>
+    <string name="arkui_block_capture_detection_title">Block screenshot detection</string>
+    <string name="arkui_block_capture_detection_summary">Do not deliver Android screenshot callbacks to apps. Apps may use other detection methods.</string>
+    <string name="arkui_downgrade_title">Allow app downgrades</string>
+    <string name="arkui_downgrade_summary">Install an older version of an ordinary app without uninstalling it. Applies to all users. Older versions may not understand data created by newer versions.</string>
+    <string name="arkui_compatibility_owner_note">Only the device owner user can change global compatibility options that apply across all users.</string>
+    <string name="arkui_compatibility_summary">Screenshot callbacks and app downgrades</string>
+</resources>
